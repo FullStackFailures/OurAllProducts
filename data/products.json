@@ -1,15 +1,37 @@
 {
   "types": {
-    "website": { "label": "Websites",     "action": "Open site",     "icon": "🌐" },
-    "apk":     { "label": "Android apps", "action": "Download APK",  "icon": "📱", "platform": "Android" },
-    "exe":     { "label": "Windows apps", "action": "Download EXE",  "icon": "💻", "platform": "Windows" },
-    "tool":    { "label": "Tools",        "action": "Open tool",     "icon": "🛠️" },
-    "other":   { "label": "More",         "action": "Open",          "icon": "📦" }
+    "website": {
+      "label": "Websites",
+      "action": "Open site",
+      "icon": "🌐"
+    },
+    "apk": {
+      "label": "Android apps",
+      "action": "Download APK",
+      "icon": "📱",
+      "platform": "Android"
+    },
+    "exe": {
+      "label": "Windows apps",
+      "action": "Download EXE",
+      "icon": "💻",
+      "platform": "Windows"
+    },
+    "tool": {
+      "label": "Tools",
+      "action": "Open tool",
+      "icon": "🛠️"
+    },
+    "other": {
+      "label": "More",
+      "action": "Open",
+      "icon": "📦"
+    }
   },
   "products": [
     {
       "title": "StreamVerseOG",
-      "description": "Visit this Telegram Group for Tons of the latest movies, series, anime, and more FOR FREE.",
+      "description": "Visit this Telegram Group for tons of the latest movies, series, anime, and more FOR FREE.",
       "type": "other",
       "url": "https://t.me/+gM8qYrBxoVs0NTA1",
       "icon": "assets/icons/streamverseog.png",
@@ -34,7 +56,7 @@
       "version": "v1.0",
       "size": "66 MB",
       "price": "Free"
-    }, 
+    },
     {
       "title": "Frame Widget",
       "description": "Make your Android homescreen look like you.",
@@ -47,7 +69,7 @@
     },
     {
       "title": "Ransomware",
-      "description": "A demo of a real ransomware for windows.",
+      "description": "A demo of ransomware for Windows.",
       "type": "other",
       "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0",
       "icon": "assets/icons/ransomware.png",
