@@ -375,3 +375,14 @@ img,svg,video{max-width:100%}
   .detail-heading h1{font-size:clamp(27px,7.5vw,31px)}
   .detail-heading-top{gap:6px 8px}
 }
+
+
+/* ===== Play Store-style compact screenshot cards ===== */
+.detail-screenshot{
+  flex-basis:clamp(180px,16vw,220px);
+}
+@media(max-width:650px){
+  .detail-screenshot{
+    flex-basis:min(44vw,176px);
+  }
+}
