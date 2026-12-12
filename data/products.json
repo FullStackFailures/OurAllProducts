@@ -53,7 +53,7 @@
     },
     {
       "title": "ProblemsHub",
-      "description": "A community where people share problems, vote “Me too”, and discuss possible solutions.",
+      "description": "A free, no-signup platform where people share real problems, vote “Me too”, and help builders discover what is worth solving.",
       "type": "website",
       "url": "https://problemshub.vercel.app",
       "price": "Free",
@@ -63,32 +63,38 @@
       "button": "Explore Site",
       "id": "problemshub",
       "details": [
-        "ProblemsHub is a community-driven platform built around a simple idea: give people a place to share problems and discover issues others are facing too.",
-        "Visitors can browse and search posts, filter by category or status, add “Me too” votes, and join threaded discussions. People who submit a post receive a private edit link for updating its status."
+        "ProblemsHub turns everyday frustrations into a public list of real problems. Anyone can post an issue without creating an account, and people who face the same thing can vote “Me too” to show that the problem matters to them.",
+        "Builders can explore the most-felt problems, search and filter by category or status, read discussions, and spot ideas backed by real demand. As a problem moves from Open to Being built or Solved, the community can follow its progress."
       ],
       "features": [
-        "Post a problem without creating an account",
-        "“Me too” voting on community posts",
-        "Threaded comments and discussion",
-        "Search, category filters, status filters, and sorting",
-        "Private edit link for updating a submitted problem",
-        "Installable Progressive Web App experience"
+        "Post a problem without signing up",
+        "“Me too” votes show how many people relate",
+        "Browse the most-felt problems and ranked problem lists",
+        "Search, sort, and filter by category or status",
+        "Open full problem pages with comments and discussion",
+        "Builders can discover validated problems and connect with posters",
+        "Follow progress as ideas move from Open to Being built or Solved"
       ],
       "screenshots": [
         {
-          "src": "assets/ProductImages/ProblemsHub/ProblemsHub1.png",
-          "alt": "ProblemsHub home page on desktop",
-          "caption": "The ProblemsHub home page"
+          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-home.webp",
+          "alt": "ProblemsHub desktop homepage showing the product message and a featured problem",
+          "caption": "Homepage — Got a problem? Let a builder fix it."
         },
         {
-          "src": "assets/ProductImages/ProblemsHub/ProblemsHub2.png",
-          "alt": "ProblemsHub home page on mobile",
-          "caption": "Designed for mobile too"
+          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-explore.webp",
+          "alt": "ProblemsHub desktop Explore Problems page with search, filters and listings",
+          "caption": "Explore problems — search, filters and listings"
         },
         {
-          "src": "assets/ProductImages/ProblemsHub/ProblemsHub3.jpeg",
-          "alt": "ProblemsHub problems browser on desktop",
-          "caption": "Browse community problems"
+          "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-home.webp",
+          "alt": "ProblemsHub homepage displayed on a mobile phone",
+          "caption": "ProblemsHub on mobile"
+        },
+        {
+          "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-how-it-works.webp",
+          "alt": "ProblemsHub mobile explanation of how a problem becomes a product",
+          "caption": "How a problem becomes a product"
         }
       ]
     },
