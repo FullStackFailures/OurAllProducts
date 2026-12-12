@@ -36,7 +36,7 @@
       "url": "https://t.me/+gM8qYrBxoVs0NTA1",
       "icon": "assets/icons/streamverseog.png",
       "featured": true,
-      "new": true
+      "badge": "Just Launched"
     },
     {
       "title": "ProblemsHub",
@@ -45,7 +45,8 @@
       "url": "https://problemshub.vercel.app",
       "price": "Free",
       "icon": "assets/icons/problemshub.png",
-      "featured": true
+      "featured": true,
+      "badge": ""
     },
     {
       "title": "Sus Among-Us",
@@ -55,7 +56,8 @@
       "icon": "assets/icons/sus.among.us.png",
       "version": "v1.0",
       "size": "66 MB",
-      "price": "Free"
+      "price": "Free",
+      "badge": ""
     },
     {
       "title": "Frame Widget",
@@ -65,7 +67,8 @@
       "icon": "assets/icons/Framewidget.png",
       "version": "v6.0",
       "size": "105 KB",
-      "price": "Free"
+      "price": "Free",
+      "badge": ""
     },
     {
       "title": "Ransomware",
@@ -75,7 +78,8 @@
       "icon": "assets/icons/ransomware.png",
       "version": "v1.0",
       "size": "1.82 KB",
-      "price": "Free"
+      "price": "Free",
+      "badge": ""
     }
   ]
 }
