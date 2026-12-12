@@ -386,3 +386,67 @@ img,svg,video{max-width:100%}
     flex-basis:min(44vw,176px);
   }
 }
+
+
+/* ===== Natural-width product screenshot gallery ===== */
+/* Every product screenshot uses the same visible height. Its width is
+   determined by the source image's own aspect ratio (no crop/stretch). */
+:root{
+  --detail-screenshot-media-height:560px;
+}
+.detail-gallery{
+  align-items:flex-start;
+  gap:18px;
+}
+.detail-screenshot{
+  flex:0 0 auto;
+  width:max-content;
+  max-width:none;
+  min-width:0;
+  height:auto;
+  align-self:flex-start;
+}
+.detail-screenshot-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:max-content;
+  max-width:none;
+  height:var(--detail-screenshot-media-height);
+  padding:9px;
+  line-height:0;
+  background:#111620;
+}
+.detail-screenshot img{
+  display:block;
+  width:auto;
+  height:var(--detail-screenshot-media-height);
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+  border-radius:9px;
+}
+.detail-screenshot figcaption{
+  width:100%;
+  max-width:none;
+}
+@media(max-width:650px){
+  .detail-gallery{
+    gap:13px;
+  }
+  .detail-screenshot,
+  .detail-screenshot-link{
+    flex:0 0 auto;
+    width:max-content;
+    max-width:none;
+  }
+  .detail-screenshot-link{
+    height:var(--detail-screenshot-media-height);
+  }
+  .detail-screenshot img{
+    width:auto;
+    height:var(--detail-screenshot-media-height);
+    max-width:none;
+  }
+}
