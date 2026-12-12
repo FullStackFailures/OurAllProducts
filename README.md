@@ -44,7 +44,7 @@ The catalogue website provides:
 - Product cards with descriptions, icons, categories, and available release details.
 - Search across product names, descriptions, and tags.
 - Category filters generated from the product catalogue.
-- A “Just launched” badge for products marked as new.
+- Custom per-product badges such as “Just Launched”, “Latest”, “Updated”, or “Viral”; leave a badge empty to hide it.
 - Direct links to websites, Telegram, and project release pages.
 
 The website is free to browse and does not require a GitHub account.
@@ -98,7 +98,8 @@ Example:
   "url": "https://example.com/",
   "price": "Free",
   "icon": "assets/icons/example.png",
-  "tags": ["example", "web"]
+  "tags": ["example", "web"],
+  "badge": "Latest"
 }
 ~~~
 
@@ -115,7 +116,7 @@ Example:
 | **version** | Optional | Version label, such as **v1.0** |
 | **size** | Optional | File or download size, such as **66 MB** |
 | **tags** | Optional | Extra search terms for the product |
-| **new** | Optional | Set to **true** to display the “Just launched” badge |
+| **badge** | Optional | Custom text displayed in the product badge, such as **Latest**, **Updated**, or **Viral**. Use an empty string (**""**) or whitespace to hide the badge. |\n| **new** | Legacy | If **badge** is omitted, **new: true** still displays the default “Just launched” badge for older product entries. Prefer **badge** for new edits. |
 
 Keep product type values consistent with the keys in the **types** object. The current renderer creates category filters from the types used by the products in the catalogue.
 
