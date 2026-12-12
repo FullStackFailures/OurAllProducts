@@ -77,19 +77,19 @@
       ],
       "screenshots": [
         {
-          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-home.webp",
+          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-home.png",
           "alt": "ProblemsHub desktop homepage showing the product message and a featured problem",
           "caption": "Homepage — Got a problem? Let a builder fix it."
-        },
-        {
-          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-explore.webp",
-          "alt": "ProblemsHub desktop Explore Problems page with search, filters and listings",
-          "caption": "Explore problems — search, filters and listings"
         },
         {
           "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-home.png",
           "alt": "ProblemsHub homepage displayed on a mobile phone",
           "caption": "ProblemsHub on mobile"
+        },
+        {
+          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-explore.png",
+          "alt": "ProblemsHub desktop Explore Problems page with search, filters and listings",
+          "caption": "Explore problems — search, filters and listings"
         },
         {
           "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-how-it-works.png",
