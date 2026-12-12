@@ -31,28 +31,85 @@
   "products": [
     {
       "title": "StreamVerseOG",
-      "description": "Visit this Telegram Group for tons of the latest movies, series, anime, and more FOR FREE.",
+      "description": "A Telegram entertainment community for movies, series, anime, and more.",
       "type": "other",
       "url": "https://t.me/+gM8qYrBxoVs0NTA1",
       "icon": "assets/icons/streamverseog.png",
       "featured": true,
       "badge": "Telegram Bot - Just Launched",
-      "button": "Join Telegram"
+      "button": "Join Telegram",
+      "id": "streamverseog",
+      "details": [
+        "StreamVerseOG brings its entertainment community together on Telegram. Join the group to explore the posts, media updates, and collections shared by its members.",
+        "The catalogue is organized around Telegram posts and an indexed media experience. Open the group invite to see the community and its currently available content."
+      ],
+      "features": [
+        "Telegram-based community access",
+        "Movies, series, anime, and more",
+        "Media posts organized for browsing",
+        "Accessible through Telegram on mobile or desktop"
+      ],
+      "screenshots": []
     },
     {
       "title": "ProblemsHub",
-      "description": "For Builders, By Builders.",
+      "description": "A community where people share problems, vote “Me too”, and discuss possible solutions.",
       "type": "website",
       "url": "https://problemshub.vercel.app",
       "price": "Free",
       "icon": "assets/icons/problemshub.png",
       "featured": true,
       "badge": "Usefull",
-      "button": "Explore Site"
+      "button": "Explore Site",
+      "id": "problemshub",
+      "details": [
+        "ProblemsHub is a community-driven platform built around a simple idea: give people a place to share problems and discover issues others are facing too.",
+        "Visitors can browse and search posts, filter by category or status, add “Me too” votes, and join threaded discussions. People who submit a post receive a private edit link for updating its status."
+      ],
+      "features": [
+        "Post a problem without creating an account",
+        "“Me too” voting on community posts",
+        "Threaded comments and discussion",
+        "Search, category filters, status filters, and sorting",
+        "Private edit link for updating a submitted problem",
+        "Installable Progressive Web App experience"
+      ],
+      "screenshots": [
+        {
+          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/home-desktop.png",
+          "alt": "ProblemsHub home page on desktop",
+          "caption": "The ProblemsHub home page"
+        },
+        {
+          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/home-mobile.png",
+          "alt": "ProblemsHub home page on mobile",
+          "caption": "Designed for mobile too"
+        },
+        {
+          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/problems-desktop.png",
+          "alt": "ProblemsHub problems browser on desktop",
+          "caption": "Browse community problems"
+        },
+        {
+          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/problems-mobile.png",
+          "alt": "ProblemsHub problems browser on mobile",
+          "caption": "Browse on the go"
+        },
+        {
+          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/problem-detail-desktop.png",
+          "alt": "ProblemsHub problem detail page",
+          "caption": "Problem details and discussion"
+        },
+        {
+          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/filters-mobile.png",
+          "alt": "ProblemsHub mobile filter panel",
+          "caption": "Filter by what matters"
+        }
+      ]
     },
     {
       "title": "Sus Among-Us",
-      "description": "See a Sus report a Sus.",
+      "description": "A community-powered suspicious-activity reporting app for Mumbai-area railway stations.",
       "type": "apk",
       "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0",
       "icon": "assets/icons/sus.among.us.png",
@@ -60,11 +117,25 @@
       "size": "66 MB",
       "price": "Free",
       "badge": "Interesting",
-      "button": "Get APK"
+      "button": "Get APK",
+      "id": "sus-among-us",
+      "details": [
+        "SUS Among-US helps commuters share and explore suspicious-activity reports around Mumbai-area railway stations. Users can browse recent sightings and submit reports with a station, status, notes, and optional photo evidence.",
+        "The app also includes report voting, nearby-station lookup, and a real-time Crew Chat. It is designed as a community reporting tool—not as an emergency response service."
+      ],
+      "features": [
+        "Browse recent sightings with search, filters, and sorting",
+        "Submit reports with station, status, notes, and optional photos",
+        "Vote on community reports",
+        "Find the nearest station using location",
+        "Choose from 152 predefined railway stations",
+        "Real-time Crew Chat"
+      ],
+      "screenshots": []
     },
     {
       "title": "Frame Widget",
-      "description": "Make your Android homescreen look like you.",
+      "description": "Bring a personal photo touch to your Android home screen with Frame Widget.",
       "type": "apk",
       "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0",
       "icon": "assets/icons/Framewidget.png",
@@ -72,11 +143,22 @@
       "size": "105 KB",
       "price": "Free",
       "badge": "Android Customization",
-      "button": "Get APK"
+      "button": "Get APK",
+      "id": "frame-widget",
+      "details": [
+        "Frame Widget is a lightweight Android home-screen photo widget built around one simple idea: make your home screen look like you.",
+        "Add a personal visual touch to your Android setup with a photo displayed right on your home screen."
+      ],
+      "features": [
+        "Personalize your Android home screen",
+        "Photo-widget experience",
+        "Lightweight APK download"
+      ],
+      "screenshots": []
     },
     {
       "title": "Ransomware",
-      "description": "A demo of ransomware for Windows.",
+      "description": "A controlled ransomware-style lock-screen simulation for cybersecurity demonstrations.",
       "type": "other",
       "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0",
       "icon": "assets/icons/ransomware.png",
@@ -84,7 +166,20 @@
       "size": "1.82 KB",
       "price": "Free",
       "badge": "Not So💀",
-      "button": "View Release"
+      "button": "View Release",
+      "id": "ransomware",
+      "details": [
+        "SystemPrank is a small desktop demonstration that simulates a ransomware-style lock screen. It displays a fake system-breach interface, sample file paths, and simulated progress for educational demonstrations.",
+        "The supplied source does not implement real file encryption or data destruction. Use it only in an isolated, disposable test environment such as a virtual machine."
+      ],
+      "features": [
+        "Simulated fullscreen breach-style interface",
+        "Fake file paths and simulated progress",
+        "Desktop demonstration built with Python",
+        "No real file encryption or data destruction in the supplied source",
+        "Lab use only—never run against personal or production data"
+      ],
+      "screenshots": []
     }
   ]
 }
