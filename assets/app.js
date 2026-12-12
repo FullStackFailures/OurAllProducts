@@ -23,7 +23,7 @@ head.append(logo);const badgeText=Object.prototype.hasOwnProperty.call(p,"badge"
 const title=document.createElement("h3");title.textContent=p.title||"Untitled";
 const desc=document.createElement("p");desc.textContent=p.description||"A project from The Fullstack Failures.";
 const meta=document.createElement("div");meta.className="meta";[p.price,p.version,p.size,(types[p.type]||{}).platform].filter(Boolean).forEach(s=>{const x=document.createElement("span");x.textContent=s;meta.append(x)});
-const bottom=document.createElement("div");bottom.className="card-bottom";const cat=document.createElement("span");cat.className="category";cat.textContent=(types[p.type]||{}).label||"More";const cta=document.createElement("span");cta.className="card-cta";cta.append(document.createTextNode((types[p.type]||{}).action||"Open"));cta.insertAdjacentHTML("beforeend",iconSvg);bottom.append(cat,cta);
+const bottom=document.createElement("div");bottom.className="card-bottom";const cat=document.createElement("span");cat.className="category";cat.textContent=(types[p.type]||{}).label||"More";const cta=document.createElement("span");cta.className="card-cta";const customButton=typeof p.button==="string"?p.button.trim():"";const buttonText=customButton||(types[p.type]||{}).action||"Open";cta.append(document.createTextNode(buttonText));cta.insertAdjacentHTML("beforeend",iconSvg);bottom.append(cat,cta);
 a.append(head,title,desc,meta,bottom);return a;
 }
 function render(){
