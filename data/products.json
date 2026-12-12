@@ -116,7 +116,28 @@
         "Choose from 152 predefined railway stations",
         "Real-time Crew Chat"
       ],
-      "screenshots": []
+      "screenshots": "screenshots": [
+        {
+          "src": "assets/ProductImages/SusAmongUs/sus-among-us-01.jpg",
+          "alt": "Sus Among-Us command center menu",
+          "caption": "Command Center"
+        },
+        {
+          "src": "assets/ProductImages/SusAmongUs/sus-among-us-02.jpg",
+          "alt": "Sus Among-Us report sighting form",
+          "caption": "Report a Sighting"
+        },
+        {
+          "src": "assets/ProductImages/SusAmongUs/sus-among-us-03.jpg",
+          "alt": "Sus Among-Us crew chat",
+          "caption": "Crew Chat"
+        },
+        {
+          "src": "assets/ProductImages/SusAmongUs/sus-among-us-04.jpg",
+          "alt": "Sus Among-Us sightings board",
+          "caption": "Sightings Board"
+        }
+      ]
     },
     {
       "title": "Frame Widget",
