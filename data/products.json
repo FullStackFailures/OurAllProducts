@@ -8,6 +8,15 @@
   },
   "products": [
     {
+      "title": "StreamVerseOG",
+      "description": "Visit for Tons of the latest movies, series, anime, and more FOR FREE.",
+      "type": "other",
+      "url": "https://t.me/+gM8qYrBxoVs0NTA1",
+      "icon": "assets/icons/streamverseog.png",
+      "featured": true,
+      "new": true
+    },
+    {
       "title": "ProblemsHub",
       "description": "For Builders, By Builders.",
       "type": "website",
@@ -27,16 +36,6 @@
       "price": "Free"
     }, 
     {
-      "title": "Ransomware",
-      "description": "A demo of a real ransomware for windows.",
-      "type": "other",
-      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0",
-      "icon": "assets/icons/ransomware.png",
-      "version": "v1.0",
-      "size": "1.82 KB",
-      "price": "Free"
-    }, 
-    {
       "title": "Frame Widget",
       "description": "Make your Android homescreen look like you.",
       "type": "apk",
@@ -47,13 +46,14 @@
       "price": "Free"
     },
     {
-      "title": "StreamVerseOG",
-      "description": "Visit for Tons of the latest movies, series, anime, and more FOR FREE.",
+      "title": "Ransomware",
+      "description": "A demo of a real ransomware for windows.",
       "type": "other",
-      "url": "https://t.me/+gM8qYrBxoVs0NTA1",
-      "icon": "assets/icons/streamverseog.png",
-      "featured": true,
-      "new": true
+      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0",
+      "icon": "assets/icons/ransomware.png",
+      "version": "v1.0",
+      "size": "1.82 KB",
+      "price": "Free"
     }
   ]
 }
