@@ -14,8 +14,9 @@ const chips=$("chips");
 const b=document.createElement("button");b.className="chip";b.type="button";b.role="tab";b.dataset.key=key;b.textContent=label;b.setAttribute("aria-selected",key==="all");
 b.addEventListener("click",()=>{active=key;render()});chips.append(b);
 });
+function productId(p){return p.id||(p.title||"product").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function card(p){
-const a=document.createElement("a");a.className="product-card";a.href=p.url||"#";a.rel="noopener noreferrer";if(p.type!=="apk"&&p.type!=="exe")a.target="_blank";
+const a=document.createElement("a");a.className="product-card";a.href="product.html?id="+encodeURIComponent(productId(p));a.setAttribute("aria-label","View details for "+(p.title||"product"));
 const head=document.createElement("div");head.className="card-head";
 const logo=document.createElement("div");logo.className="product-icon";
 if(p.icon&&/^(https?:|assets\/|\.\/)/.test(p.icon)){const img=document.createElement("img");img.src=p.icon;img.alt="";img.loading="lazy";img.width=54;img.height=54;logo.append(img)}else logo.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
