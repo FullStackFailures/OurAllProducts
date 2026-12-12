@@ -15,76 +15,82 @@
 
 ## About
 
-**Our Products** is the public catalogue of projects built by **The Fullstack Failures**. It brings our websites, apps, experiments, and tools together in one place.
+**Our Products** is the public catalogue of projects built by **The Fullstack Failures**. It brings our websites, Android apps, experiments, and community projects together in one place.
 
-Browse the collection, search for a project, filter by category, and follow the links to open a website or view a release.
+Use the website to browse the collection, search for a project, filter products by category, and follow a product link to its website, Telegram community, or GitHub release.
 
-## All Projects
+## Our products
 
-| Project | What it is | Platform | Link |
+There are currently **five projects** in the catalogue:
+
+| Product | Description | Platform / category | Details |
 |---|---|---|---|
-| **ProblemsHub** | A community-style problem-sharing website. *For Builders, By Builders.* | Web | [Open ProblemsHub](https://problemshub.vercel.app/) |
-| **Sus Among-Us** | A small Android app with the tagline “See a Sus report a Sus.” | Android | [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0) |
-| **Ransomware** | A Windows ransomware demonstration project. | Windows | [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0) |
+| **StreamVerseOG** | A Telegram community for movies, series, anime, and more. | Telegram | [Visit the group](https://t.me/+gM8qYrBxoVs0NTA1) · New |
+| **ProblemsHub** | A community-style problem-sharing website for builders. *For Builders, By Builders.* | Website | Free · [Visit ProblemsHub](https://problemshub.vercel.app/) |
+| **Sus Among-Us** | An Android app with the tagline “See a Sus report a Sus.” | Android | v1.0 · 66 MB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0) |
+| **Frame Widget** | Personalize your Android home screen with a photo widget. | Android | v6.0 · 105 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0) |
+| **Ransomware** | A small Windows ransomware demonstration project. | Windows demo | v1.0 · 1.82 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0) |
 
-The catalogue is updated as projects are released. Product descriptions, versions, sizes, categories, and destination links are shown on the website.
+Product information is maintained in the catalogue data. Versions, sizes, prices, and labels may change as projects are updated.
 
-## The website
+> **Safety note:** Ransomware is a demonstration project, not a tool to use on everyday files or devices. Only inspect or test security demonstrations in an isolated, disposable environment.
 
-- **See our all products here:** https://fullstackfailures.github.io/OurAllProducts/
+## Explore the website
 
-- The website includes products maded by THE FULLSTACK FAILURES.
+**[Open Our Products](https://fullstackfailures.github.io/OurAllProducts/)**
 
-## This Repository 
+The catalogue website provides:
 
-https://github.com/FullStackFailures/OurAllProducts
-- **Hosting:** GitHub Pages
-- **Frontend:** HTML, CSS, and vanilla JavaScript
-- **Product data:** JSON files in `data/`
-- **Build step:** None required
+- Product cards with descriptions, icons, categories, and available release details.
+- Search across product names, descriptions, and tags.
+- Category filters generated from the product catalogue.
+- A “Just launched” badge for products marked as new.
+- Direct links to websites, Telegram, and project release pages.
 
+The website is free to browse and does not require a GitHub account.
 
+## Technology
 
-## For visitors
+| Area | Implementation |
+|---|---|
+| Frontend | HTML, CSS, and vanilla JavaScript |
+| Product catalogue | JSON files in the **data/** directory |
+| Hosting | GitHub Pages |
+| Deployment | GitHub Actions |
+| Build step | No build step required |
 
-You can use the live website without a GitHub account.
-
-1. Open the [Our Products website](https://fullstackfailures.github.io/OurAllProducts/).
-2. Browse the product cards or use the search field.
-3. Select a category to narrow the list.
-4. Open a website or visit a project's release page.
-
-For questions, feedback, or collaboration, find us on [GitHub](https://github.com/FullStackFailures) or [Instagram](https://instagram.com/the.fullstack.failures).
+The page loads its site settings and product catalogue from JSON at runtime.
 
 ---
 
 <details>
-<summary><strong>Maintainer guide · For Repository owner</strong></summary>
+<summary><strong>Maintainer guide · Repository documentation</strong></summary>
 
-This section is for the people maintaining the repository. It is included for convenience, not access control: anyone who can view this public repository can also view the instructions below.
+This section explains how to maintain the catalogue and publish updates. It is documentation, not access control; everything in this public repository is visible to visitors.
 
-### Repository layout
+### Repository structure
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Main page structure and page metadata |
-| `assets/style.css` | Layout, colors, responsive rules, and visual styling |
-| `assets/app.js` | Loads the JSON data and renders product cards, search, and filters |
-| `assets/logo.png` | Site logo |
-| `assets/icons/` | Product icons |
-| `assets/fonts/` | Locally hosted fonts |
-| `assets/og.png` | Social sharing preview image |
-| `data/products.json` | Product catalogue and category definitions |
-| `data/site.json` | Site-level name and footer data |
-| `.github/workflows/static.yml` | GitHub Actions workflow that deploys the site to Pages |
+| **index.html** | Main page structure and metadata |
+| **assets/style.css** | Layout, colors, responsive styling, and visual design |
+| **assets/app.js** | Loads JSON data and renders product cards, search, and filters |
+| **assets/logo.png** | Site logo |
+| **assets/icons/** | Product icons |
+| **assets/fonts/** | Locally hosted fonts |
+| **assets/og.png** | Social-sharing preview image |
+| **data/products.json** | Product catalogue and category definitions |
+| **data/site.json** | Site name, social links, and footer text |
+| **docs/preview.png** | Website preview image |
+| **.github/workflows/static.yml** | GitHub Actions workflow for GitHub Pages deployment |
 
 ### Add or update a product
 
-Edit `data/products.json`. Add a product object inside the `products` array.
+Edit **data/products.json** and add a product object inside the top-level **products** array.
 
 Example:
 
-```json
+~~~json
 {
   "title": "Example Project",
   "description": "A short description of the project.",
@@ -94,100 +100,113 @@ Example:
   "icon": "assets/icons/example.png",
   "tags": ["example", "web"]
 }
-```
+~~~
 
-Fields used by the current page:
+#### Product fields
 
 | Field | Required? | Purpose |
 |---|---|---|
-| `title` | Yes | Product name |
-| `type` | Yes | Category key from the `types` object |
-| `url` | Recommended | Destination opened by the product card |
-| `description` | Optional | Short product description |
-| `icon` | Optional | Image path or full HTTP(S) image URL |
-| `price` | Optional | Price label, such as `Free` |
-| `version` | Optional | Version label, such as `v1.0` |
-| `size` | Optional | Download size, such as `66 MB` |
-| `tags` | Optional | Extra words included in product search |
-| `new` | Optional | Set to `true` to show the “Just launched” badge |
+| **title** | Yes | Product name displayed on the card |
+| **type** | Yes | Category key defined in the top-level **types** object |
+| **url** | Recommended | Destination opened when the card is selected |
+| **description** | Optional | Short product description |
+| **icon** | Optional | Relative image path or an HTTP(S) image URL |
+| **price** | Optional | Price label, such as **Free** |
+| **version** | Optional | Version label, such as **v1.0** |
+| **size** | Optional | File or download size, such as **66 MB** |
+| **tags** | Optional | Extra search terms for the product |
+| **new** | Optional | Set to **true** to display the “Just launched” badge |
 
-### Add a category
+Keep product type values consistent with the keys in the **types** object. The current renderer creates category filters from the types used by the products in the catalogue.
 
-The `types` object at the top of `data/products.json` defines category labels and card actions.
+### Available product types
 
-Example:
+The top-level **types** object in **data/products.json** defines each category's label and card action.
 
-```json
-"game": {
-  "label": "Games",
-  "action": "Play now"
-}
-```
+| Type key | Label | Card action |
+|---|---|---|
+| **website** | Websites | Open site |
+| **apk** | Android apps | Download APK |
+| **exe** | Windows apps | Download EXE |
+| **tool** | Tools | Open tool |
+| **other** | More | Open |
 
-Then set `"type": "game"` on the relevant product. The category filter is generated from the product types in the catalogue.
+The optional **platform** value is displayed in the product card metadata. For example, **apk** uses **Android** and **exe** uses **Windows**.
+
+For APK and EXE products, use a release or download destination that actually contains the relevant file. A GitHub release page is a valid destination when the download is attached to that release.
+
+### Add or replace a product icon
+
+1. Add the image to **assets/icons/**.
+2. Set the product's **icon** field to its path, for example **assets/icons/example.png**.
+3. Use a square image where possible so it fits the product icon container.
+4. Match the filename's capitalization exactly; GitHub Pages paths are case-sensitive.
 
 ### Update site-level text
 
-Edit `data/site.json`.
+Edit **data/site.json** to update the site-level settings:
 
-- `name` updates the document title.
-- `footer` updates the footer text.
+- **name** is used to build the browser document title.
+- **footer** controls the footer text.
+- **socials** stores the site's social links and labels.
+- **handle**, **bio**, and **avatar** store additional site profile data.
 
-The current page's main headings, navigation labels, social links, and CTA copy are written in `index.html`.
-
-### Add or replace product icons
-
-1. Add the image to `assets/icons/`.
-2. Set the product's `icon` field to its relative path, for example `assets/icons/example.png`.
-3. Keep the image square where possible so it fits the product icon container.
+The main page headings, navigation labels, and CTA copy are written in **index.html**.
 
 ### Test before publishing
 
-The site fetches JSON files at runtime. Run it through a local web server instead of opening `index.html` directly.
+The site loads JSON using **fetch**, so run it through a local web server instead of opening **index.html** directly.
 
-```bash
+~~~bash
 python3 -m json.tool data/products.json
 python3 -m json.tool data/site.json
 python3 -m http.server 8000
-```
+~~~
 
-Then open http://localhost:8000.
+Then open [http://localhost:8000](http://localhost:8000) in your browser.
+
+Before committing, check that:
+
+- Both JSON files parse successfully.
+- Every product uses a valid type key.
+- Product URLs point to the intended destinations.
+- Every referenced icon exists in **assets/icons/**.
+- Release labels, versions, and sizes are accurate.
 
 ### Deploy to GitHub Pages
 
-The workflow in `.github/workflows/static.yml`:
+The workflow in **.github/workflows/static.yml**:
 
-- Runs when commits are pushed to `main`.
+- Runs when commits are pushed to **main**.
 - Can also be started manually from the repository's **Actions** tab.
-- Uploads the repository root as the Pages artifact.
+- Uploads the repository contents as the Pages artifact.
 - Deploys the artifact to GitHub Pages.
 
-Check the repository settings:
+Check the repository configuration:
 
 1. Open **Settings → Pages**.
 2. Set the build and deployment source to **GitHub Actions**.
-3. Open **Actions** and confirm that **Deploy static content to Pages** completed successfully.
+3. Open **Actions** and confirm that the deployment workflow completed successfully.
 
-After a successful deployment, check the live site:
-
-https://fullstackfailures.github.io/OurAllProducts/
+Live website: https://fullstackfailures.github.io/OurAllProducts/
 
 ### Commit changes
 
-```bash
+~~~bash
 git add README.md data/products.json data/site.json assets/
 git commit -m "Update product catalogue and documentation"
 git push origin main
-```
+~~~
 
-Only include the paths you changed. The deploy workflow will run after a push to `main`.
+Only stage the files you changed. A push to **main** triggers the deployment workflow.
 
-### Repository and website security
+### Security and release hygiene
 
-- Do not commit API keys, access tokens, passwords, private certificates, or personal data.
-- Anything included in the public website must be treated as public, including JSON data, images, and downloadable links.
-- A collapsed section in this README is not private. It only keeps the maintainer instructions out of the way for casual readers.
-- Review new release files and links before adding them to the public catalogue.
+- Never commit API keys, access tokens, passwords, private certificates, or personal data.
+- Treat everything in this public repository—including JSON, images, and release links—as public.
+- A collapsed README section is not private; it only keeps maintainer instructions out of the way for casual readers.
+- Review release files and destination links before adding them to the public catalogue.
+- Keep security demonstrations isolated from personal files, accounts, and production systems.
 
 </details>
 
