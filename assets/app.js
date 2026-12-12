@@ -19,7 +19,7 @@ const a=document.createElement("a");a.className="product-card";a.href=p.url||"#"
 const head=document.createElement("div");head.className="card-head";
 const logo=document.createElement("div");logo.className="product-icon";
 if(p.icon&&/^(https?:|assets\/|\.\/)/.test(p.icon)){const img=document.createElement("img");img.src=p.icon;img.alt="";img.loading="lazy";img.width=54;img.height=54;logo.append(img)}else logo.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
-head.append(logo);if(p.new){const badge=document.createElement("span");badge.className="badge";badge.textContent="Just launched";head.append(badge)}
+head.append(logo);const badgeText=Object.prototype.hasOwnProperty.call(p,"badge")?(typeof p.badge==="string"?p.badge.trim():""):(p.new?"Just launched":"");if(badgeText){const badge=document.createElement("span");badge.className="badge";badge.textContent=badgeText;head.append(badge)}
 const title=document.createElement("h3");title.textContent=p.title||"Untitled";
 const desc=document.createElement("p");desc.textContent=p.description||"A project from The Fullstack Failures.";
 const meta=document.createElement("div");meta.className="meta";[p.price,p.version,p.size,(types[p.type]||{}).platform].filter(Boolean).forEach(s=>{const x=document.createElement("span");x.textContent=s;meta.append(x)});
