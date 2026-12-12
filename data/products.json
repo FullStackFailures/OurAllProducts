@@ -76,34 +76,19 @@
       ],
       "screenshots": [
         {
-          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/home-desktop.png",
+          "src": "assets/productimages/problemshub1",
           "alt": "ProblemsHub home page on desktop",
           "caption": "The ProblemsHub home page"
         },
         {
-          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/home-mobile.png",
+          "src": "assets/productimages/problemshub2",
           "alt": "ProblemsHub home page on mobile",
           "caption": "Designed for mobile too"
         },
         {
-          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/problems-desktop.png",
+          "src": "assets/productimages/problemshub3",
           "alt": "ProblemsHub problems browser on desktop",
           "caption": "Browse community problems"
-        },
-        {
-          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/problems-mobile.png",
-          "alt": "ProblemsHub problems browser on mobile",
-          "caption": "Browse on the go"
-        },
-        {
-          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/problem-detail-desktop.png",
-          "alt": "ProblemsHub problem detail page",
-          "caption": "Problem details and discussion"
-        },
-        {
-          "src": "https://raw.githubusercontent.com/FullStackFailures/ProblemsHub/main/docs/screenshots/filters-mobile.png",
-          "alt": "ProblemsHub mobile filter panel",
-          "caption": "Filter by what matters"
         }
       ]
     },
