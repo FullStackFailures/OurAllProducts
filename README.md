@@ -17,7 +17,7 @@
 
 **Our Products** is the public catalogue of projects built by **The Fullstack Failures**. It brings our websites, Android apps, experiments, and community projects together in one place.
 
-Use the website to browse the collection, search for a project, filter products by category, and follow a product link to its website, Telegram community, or GitHub release.
+Use the website to browse the collection, search for a project, and filter products by category. Selecting a card opens its own shareable detail page with a full description, product information, optional screenshots, and a clear action button.
 
 ## Our products - visit **[OurAllProducts](https://fullstackfailures.github.io/OurAllProducts/)**
 
@@ -41,7 +41,10 @@ Product information is maintained in the catalogue data. Versions, sizes, prices
 
 The catalogue website provides:
 
-- Product cards with descriptions, icons, categories, and available release details.
+- Product cards that open a dedicated, shareable detail page for each product.
+- Full product descriptions, highlights, icons, category, version, size, and price information where available.
+- Optional screenshot galleries displayed below the product summary; products without images simply hide the gallery.
+- A product-specific CTA that opens its website, Telegram invite, release page, or other configured destination.
 - Search across product names, descriptions, and tags.
 - Category filters generated from the product catalogue.
 - Custom per-product badges such as “Just Launched”, “Latest”, “Updated”, or “Viral”; leave a badge empty to hide it.
@@ -72,7 +75,9 @@ This section explains how to maintain the catalogue and publish updates. It is d
 
 | Path | Purpose |
 |---|---|
-| **index.html** | Main page structure and metadata |
+| **index.html** | Main catalogue page structure and metadata |
+| **product.html** | Shared product detail page template, selected using a product ID in the URL |
+| **assets/product.js** | Loads product details, metadata, CTA labels, highlights, and optional screenshot galleries |
 | **assets/style.css** | Layout, colors, responsive styling, and visual design |
 | **assets/app.js** | Loads JSON data and renders product cards, search, and filters |
 | **assets/logo.png** | Site logo |
@@ -92,8 +97,15 @@ Example:
 
 ~~~json
 {
+  "id": "example-project",
   "title": "Example Project",
-  "description": "A short description of the project.",
+  "description": "A short description shown on the product card.",
+  "details": [
+    "A fuller paragraph describing the product.",
+    "Another paragraph with useful context."
+  ],
+  "features": ["First feature", "Second feature"],
+  "screenshots": [],
   "type": "website",
   "url": "https://example.com/",
   "price": "Free",
@@ -108,10 +120,13 @@ Example:
 
 | Field | Required? | Purpose |
 |---|---|---|
-| **title** | Yes | Product name displayed on the card |
+| **id** | Recommended | Stable, unique product ID used in the detail-page URL, for example **example-project**. If omitted, an ID is generated from the title. |
+| **title** | Yes | Product name displayed on the card and detail page |
 | **type** | Yes | Category key defined in the top-level **types** object |
 | **url** | Recommended | Destination opened when the card is selected |
-| **description** | Optional | Short product description |
+| **description** | Optional | Short description shown on the product card and detail page |
+| **details** | Optional | Array of full description paragraphs shown on the detail page |
+| **features** | Optional | Array of feature/highlight strings shown on the detail page |
 | **icon** | Optional | Relative image path or an HTTP(S) image URL |
 | **price** | Optional | Price label, such as **Free** |
 | **version** | Optional | Version label, such as **v1.0** |
@@ -120,6 +135,34 @@ Example:
 | **badge** | Optional | Custom text displayed in the product badge, such as **Latest**, **Updated**, or **Viral**. Use an empty string (**""**) or whitespace to hide the badge. |
 | **new** | Legacy | If **badge** is omitted, **new: true** still displays the default “Just launched” badge for older product entries. Prefer **badge** for new edits. |
 | **button** | Optional | Custom text for this product’s CTA button, such as **Join Telegram**, **Get the app**, or **Visit now**. If omitted or blank, the category’s default action is used. |
+| **screenshots** | Optional | Array of screenshot image paths or objects containing **src**, **alt**, and optional **caption**. Omit it or use **[]** to hide the gallery. |
+
+### Product detail pages and screenshot galleries
+
+Every catalogue card opens a dedicated page using **product.html?id=PRODUCT_ID**. Each product page can show the product icon, custom badge, description, additional details, feature highlights, available metadata, and its CTA button.
+
+Use a stable **id** for each product. The detail page uses that ID to find the right product in **data/products.json**. The catalogue card itself never opens the external destination directly; the destination is opened from the CTA on the detail page.
+
+#### Add screenshots
+
+The **screenshots** field is optional. Add one or more image paths or image objects:
+
+~~~json
+"screenshots": [
+  {
+    "src": "assets/screenshots/example-1.png",
+    "alt": "Main screen of Example Project",
+    "caption": "The main screen"
+  },
+  {
+    "src": "assets/screenshots/example-2.png",
+    "alt": "Settings screen of Example Project",
+    "caption": "Settings and preferences"
+  }
+]
+~~~
+
+Use an empty array (**[]**) or omit **screenshots** when a product has no images. The gallery automatically stays hidden when there are no valid images. Screenshots can be stored in this repository or referenced using a public HTTPS image URL. Use descriptive **alt** text for accessibility.
 
 ### Customize a product button
 
