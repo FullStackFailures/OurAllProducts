@@ -25,11 +25,11 @@ There are currently **five projects** in the catalogue:
 
 | Product | Description | Platform / category | Details |
 |---|---|---|---|
-| **StreamVerseOG** | A Telegram community for movies, series, anime, and more. | Telegram | [Visit the group](https://t.me/+gM8qYrBxoVs0NTA1) · New |
-| **ProblemsHub** | A community-style problem-sharing website for builders. *For Builders, By Builders.* | Website | Free · [Visit ProblemsHub](https://problemshub.vercel.app/) |
-| **Sus Among-Us** | An Android app with the tagline “See a Sus report a Sus.” | Android | v1.0 · 66 MB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0) |
-| **Frame Widget** | Personalize your Android home screen with a photo widget. | Android | v6.0 · 105 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0) |
-| **Ransomware** | A small Windows ransomware demonstration project. | Windows demo | v1.0 · 1.82 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0) |
+| **StreamVerseOG** | A Telegram entertainment community for movies, series, anime, and more. | Telegram | [Visit the group](https://t.me/+gM8qYrBxoVs0NTA1) · New |
+| **ProblemsHub** | A community where people share problems, vote “Me too”, and discuss possible solutions. | Website | Free · [Visit ProblemsHub](https://problemshub.vercel.app/) |
+| **Sus Among-Us** | A community-powered suspicious-activity reporting app for Mumbai-area railway stations. | Android | v1.0 · 66 MB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0) |
+| **Frame Widget** | Bring a personal photo touch to your Android home screen with a photo widget. | Android | v6.0 · 105 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0) |
+| **Ransomware** | A controlled ransomware-style lock-screen simulation for cybersecurity demonstrations. | Windows demo | v1.0 · 1.82 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0) |
 
 Product information is maintained in the catalogue data. Versions, sizes, prices, and labels may change as projects are updated.
 
@@ -82,6 +82,7 @@ This section explains how to maintain the catalogue and publish updates. It is d
 | **assets/app.js** | Loads JSON data and renders product cards, search, and filters |
 | **assets/logo.png** | Site logo |
 | **assets/icons/** | Product icons |
+| **assets/screenshots/** | Optional product screenshots used in detail-page galleries |
 | **assets/fonts/** | Locally hosted fonts |
 | **assets/og.png** | Social-sharing preview image |
 | **data/products.json** | Product catalogue and category definitions |
