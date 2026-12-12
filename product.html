@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="color-scheme" content="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
+<title>Product details — The Fullstack Failures</title>
+<meta name="description" content="Explore products built by The Fullstack Failures.">
+<meta name="theme-color" content="#10131c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product details — The Fullstack Failures">
+<meta property="og:description" content="Explore products built by The Fullstack Failures.">
+<link rel="icon" href="assets/favicon-192.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="Fullstack Failures home">
+    <img src="assets/logo.png" alt="" width="42" height="42">
+    <span class="brand-copy"><b>FULLSTACK FAILURES</b><small class="brand-tagline">PROFESSIONAL CREATORS OF ABSOLUTE NOTHING ✋</small></span>
+  </a>
+  <nav class="topnav"><a href="index.html#products">Products</a><a href="https://github.com/FullStackFailures" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  <button id="share" class="share" aria-label="Share this product page"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button>
+</header>
+
+<main class="product-detail-main">
+  <a class="detail-back" href="index.html#products"><span aria-hidden="true">←</span> All products</a>
+
+  <section id="product-error" class="detail-error" hidden>
+    <span class="eyebrow">PRODUCT NOT FOUND</span>
+    <h1>We couldn't find that product<span>.</span></h1>
+    <p>The link may be incorrect, or the product may have been removed from the catalogue.</p>
+    <a class="button button-primary" href="index.html#products">Back to products</a>
+  </section>
+
+  <div id="product-page" hidden>
+    <section class="detail-hero">
+      <div class="detail-identity">
+        <div class="detail-icon-wrap">
+          <img id="product-icon" src="assets/logo.png" alt="">
+        </div>
+        <div class="detail-heading">
+          <div class="detail-kicker" id="product-category">PRODUCT</div>
+          <span id="product-badge" class="badge" hidden></span>
+          <h1 id="product-title">Product title<span>.</span></h1>
+          <p id="product-description" class="detail-summary"></p>
+        </div>
+      </div>
+      <div id="product-meta" class="meta detail-meta"></div>
+      <div class="detail-actions">
+        <a id="product-cta" class="button button-primary" href="#" target="_blank" rel="noopener noreferrer">Open product <span aria-hidden="true">↗</span></a>
+        <a class="detail-secondary-link" href="index.html#products">← Back to catalogue</a>
+      </div>
+    </section>
+
+    <section id="product-gallery-section" class="detail-section detail-gallery-section" hidden>
+      <div class="detail-section-heading">
+        <div>
+          <div class="eyebrow">SCREENSHOTS & PREVIEWS</div>
+          <h2>Take a closer look<span>.</span></h2>
+        </div>
+        <p>Swipe to explore</p>
+      </div>
+      <div id="product-gallery" class="detail-gallery" aria-label="Product screenshots"></div>
+    </section>
+
+    <div class="detail-content-grid">
+      <article class="detail-panel">
+        <section class="detail-section detail-about">
+          <div class="eyebrow">ABOUT THIS PRODUCT</div>
+          <h2>What it does<span>.</span></h2>
+          <div id="product-details" class="detail-paragraphs"></div>
+        </section>
+        <section id="product-features-section" class="detail-section detail-highlights" hidden>
+          <div class="eyebrow">THE HIGHLIGHTS</div>
+          <h2>What you'll find<span>.</span></h2>
+          <ul id="product-features" class="detail-features"></ul>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <div class="eyebrow">PRODUCT INFORMATION</div>
+        <h2>At a glance<span>.</span></h2>
+        <div id="product-information" class="detail-information"></div>
+        <a id="product-cta-secondary" class="button button-primary detail-aside-cta" href="#" target="_blank" rel="noopener noreferrer">Open product <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer><a class="footer-brand" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28"> The Fullstack Failures</a><span id="footer">© The Fullstack Failures</span><a href="https://github.com/FullStackFailures" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/product.js"></script>
+</body>
+</html>
