@@ -99,7 +99,8 @@ Example:
   "price": "Free",
   "icon": "assets/icons/example.png",
   "tags": ["example", "web"],
-  "badge": "Latest"
+  "badge": "Latest",
+  "button": "Join Telegram"
 }
 ~~~
 
@@ -116,7 +117,24 @@ Example:
 | **version** | Optional | Version label, such as **v1.0** |
 | **size** | Optional | File or download size, such as **66 MB** |
 | **tags** | Optional | Extra search terms for the product |
-| **badge** | Optional | Custom text displayed in the product badge, such as **Latest**, **Updated**, or **Viral**. Use an empty string (**""**) or whitespace to hide the badge. |\n| **new** | Legacy | If **badge** is omitted, **new: true** still displays the default “Just launched” badge for older product entries. Prefer **badge** for new edits. |
+| **badge** | Optional | Custom text displayed in the product badge, such as **Latest**, **Updated**, or **Viral**. Use an empty string (**""**) or whitespace to hide the badge. |
+| **new** | Legacy | If **badge** is omitted, **new: true** still displays the default “Just launched” badge for older product entries. Prefer **badge** for new edits. |
+| **button** | Optional | Custom text for this product’s CTA button, such as **Join Telegram**, **Get the app**, or **Visit now**. If omitted or blank, the category’s default action is used. |
+
+### Customize a product button
+
+Add a `button` value to an individual product in **data/products.json** to override the button text for that product only.
+
+~~~json
+{
+  "title": "StreamVerseOG",
+  "type": "other",
+  "url": "https://t.me/example",
+  "button": "Join Telegram"
+}
+~~~
+
+Use any short label you like, such as **Join Now**, **Download**, **Get the App**, **Watch Now**, or **Explore**. If `button` is missing, empty, or contains only spaces, the website uses the default action from that product's category in the `types` object (for example, **Open**, **Open site**, or **Download APK**). This changes only the displayed button label; the product destination remains the `url` value.
 
 Keep product type values consistent with the keys in the **types** object. The current renderer creates category filters from the types used by the products in the catalogue.
 
