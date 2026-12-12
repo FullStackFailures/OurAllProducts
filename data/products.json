@@ -36,7 +36,8 @@
       "url": "https://t.me/+gM8qYrBxoVs0NTA1",
       "icon": "assets/icons/streamverseog.png",
       "featured": true,
-      "badge": "Telegram Bot - Just Launched"
+      "badge": "Telegram Bot - Just Launched",
+      "button": "Join Telegram"
     },
     {
       "title": "ProblemsHub",
@@ -46,7 +47,8 @@
       "price": "Free",
       "icon": "assets/icons/problemshub.png",
       "featured": true,
-      "badge": "Usefull"
+      "badge": "Usefull",
+      "button": "Explore Hub"
     },
     {
       "title": "Sus Among-Us",
@@ -57,7 +59,8 @@
       "version": "v1.0",
       "size": "66 MB",
       "price": "Free",
-      "badge": "Interesting"
+      "badge": "Interesting",
+      "button": "Get APK"
     },
     {
       "title": "Frame Widget",
@@ -68,7 +71,8 @@
       "version": "v6.0",
       "size": "105 KB",
       "price": "Free",
-      "badge": "Android Customization"
+      "badge": "Android Customization",
+      "button": "Get APK"
     },
     {
       "title": "Ransomware",
@@ -79,7 +83,8 @@
       "version": "v1.0",
       "size": "1.82 KB",
       "price": "Free",
-      "badge": "Not So💀"
+      "badge": "Not So💀",
+      "button": "View Release"
     }
   ]
 }
