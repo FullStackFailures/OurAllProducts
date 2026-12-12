@@ -19,7 +19,7 @@
 
 Use the website to browse the collection, search for a project, filter products by category, and follow a product link to its website, Telegram community, or GitHub release.
 
-## Our products
+## Our products - visit **[OurAllProducts](https://fullstackfailures.github.io/OurAllProducts/)**
 
 There are currently **five projects** in the catalogue:
 
