@@ -94,17 +94,17 @@
       ],
       "screenshots": [
         {
-          "src": "assets/ProductImages/PocketBeam/pocketbeam-workspace.svg",
+          "src": "assets/ProductImages/PocketBeam/pocketbeam-workspace.png",
           "alt": "Illustrative PocketBeam desktop workspace preview showing the send area, transfer queue and connected devices",
           "caption": "Workspace preview — Send files and monitor connected devices"
         },
         {
-          "src": "assets/ProductImages/PocketBeam/pocketbeam-library.svg",
+          "src": "assets/ProductImages/PocketBeam/pocketbeam-library.png",
           "alt": "Illustrative PocketBeam library preview showing received files with search and download controls",
           "caption": "Library preview — Browse files stored on the host"
         },
         {
-          "src": "assets/ProductImages/PocketBeam/pocketbeam-pairing.svg",
+          "src": "assets/ProductImages/PocketBeam/pocketbeam-pairing.png",
           "alt": "Illustrative PocketBeam mobile pairing screen showing session-key entry and QR scanning options",
           "caption": "Pairing preview — Join with a session key or QR scan"
         }
