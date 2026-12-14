@@ -21,11 +21,12 @@ Use the website to browse the collection, search for a project, and filter produ
 
 ## Our products - visit **[OurAllProducts](https://fullstackfailures.github.io/OurAllProducts/)**
 
-There are currently **five projects** in the catalogue:
+There are currently **six projects** in the catalogue:
 
 | Product | Description | Platform / category | Details |
 |---|---|---|---|
 | **StreamVerseOG** | A Telegram entertainment community for movies, series, anime, and more. | Telegram | [Visit the group](https://t.me/+gM8qYrBxoVs0NTA1) · New |
+| **PocketBeam** | Private, cross-platform local-network file transfer with resumable uploads, QR pairing, and a host-side library. | Tool | v3.2.2 · Free · [Open Repo](https://github.com/FullStackFailures/PocketBeam) |
 | **ProblemsHub** | A community where people share problems, vote “Me too”, and discuss possible solutions. | Website | Free · [Visit ProblemsHub](https://problemshub.vercel.app/) |
 | **Sus Among-Us** | A community-powered suspicious-activity reporting app for Mumbai-area railway stations. | Android | v1.0 · 66 MB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0) |
 | **Frame Widget** | Bring a personal photo touch to your Android home screen with a photo widget. | Android | v6.0 · 105 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0) |

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+<defs>
+ <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fbfaf5"/><stop offset="1" stop-color="#f0ede5"/></linearGradient>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="15" flood-color="#312b1f" flood-opacity=".09"/></filter>
+</defs>
+<rect width="1440" height="920" fill="url(#paper)"/>
+<rect x="0" y="0" width="1440" height="82" fill="#fbfaf5"/>
+<path d="M0 82H1440" stroke="#ded8ca"/>
+<rect x="70" y="19" width="44" height="44" rx="11" fill="#f3f0e8" stroke="#e5dfd0"/>
+<circle cx="84" cy="41" r="5.5" fill="#ff7a3d"/><path d="M94 41h12m-5-6 6 6-6 6" stroke="#17150f" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="128" y="49" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#17150f">PocketBeam</text>
+<g font-family="Arial,sans-serif" font-size="19" font-weight="600">
+<text x="420" y="49" fill="#17150f">Send</text><rect x="416" y="76" width="52" height="3" rx="2" fill="#cf3c08"/>
+<text x="520" y="49" fill="#6c6651">Library</text><text x="635" y="49" fill="#6c6651">Devices</text><text x="755" y="49" fill="#6c6651">Text</text>
+</g>
+<rect x="1190" y="23" width="180" height="36" rx="18" fill="#e7f3e9"/><circle cx="1210" cy="41" r="5" fill="#2b7a4b"/><text x="1224" y="47" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2b7a4b">SESSION ACTIVE</text>
+<text x="70" y="154" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#17150f">Your devices, in sync.</text>
+<text x="70" y="190" font-family="Arial,sans-serif" font-size="18" fill="#6c6651">Send files and text between devices on the same trusted network.</text>
+<rect x="1005" y="121" width="365" height="94" rx="15" fill="#fbfaf5" stroke="#ded8ca"/>
+<text x="1030" y="154" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5" fill="#8a836f">SESSION SUMMARY</text>
+<text x="1030" y="190" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#17150f">7 files</text><text x="1152" y="190" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#17150f">248 MB</text><text x="1280" y="190" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#17150f">3 online</text>
+<rect x="70" y="245" width="840" height="600" rx="20" fill="#fbfaf5" stroke="#ded8ca" filter="url(#shadow)"/>
+<text x="105" y="298" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#17150f">Send files</text>
+<text x="105" y="329" font-family="Arial,sans-serif" font-size="15" fill="#77705d">Drop files here or pick them from this device.</text>
+<rect x="105" y="356" width="770" height="160" rx="15" fill="#f8f5ee" stroke="#cfc6b3" stroke-width="2" stroke-dasharray="8 7"/>
+<circle cx="490" cy="405" r="26" fill="#f7e2d6"/><path d="M490 418v-27m-11 11 11-11 11 11M471 423v9h38v-9" stroke="#b53407" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="490" y="463" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#17150f">Drop files to send</text>
+<text x="490" y="489" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#77705d">Large uploads resume if the connection drops.</text>
+<rect x="105" y="539" width="770" height="270" rx="14" fill="#fffefa" stroke="#e5dfd0"/>
+<text x="130" y="581" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#8a836f">ACTIVITY</text>
+<text x="130" y="613" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#17150f">2 transfers</text>
+<rect x="130" y="635" width="720" height="1" fill="#e6e0d3"/>
+<rect x="130" y="654" width="42" height="42" rx="10" fill="#f0ede5"/><path d="M145 665h13l5 5v17h-18zM158 665v6h5" fill="none" stroke="#6c6651" stroke-width="1.7"/>
+<text x="190" y="674" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#17150f">project-notes.pdf</text>
+<text x="190" y="698" font-family="Arial,sans-serif" font-size="12" fill="#77705d">4.8 MB · Uploading · 68%</text>
+<rect x="480" y="673" width="290" height="7" rx="4" fill="#e9e3d7"/><rect x="480" y="673" width="197" height="7" rx="4" fill="#cf3c08"/>
+<rect x="798" y="658" width="52" height="31" rx="8" fill="#f7e2d6"/><path d="M818 667v13m8-13v13" stroke="#b53407" stroke-width="2.3" stroke-linecap="round"/>
+<rect x="130" y="722" width="42" height="42" rx="10" fill="#f0ede5"/><path d="M142 735h17l3 3v17h-20zM147 741h10m-10 5h10" fill="none" stroke="#6c6651" stroke-width="1.7"/>
+<text x="190" y="741" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#17150f">design-assets.zip</text>
+<text x="190" y="765" font-family="Arial,sans-serif" font-size="12" fill="#77705d">18.2 MB · Queued</text>
+<rect x="480" y="740" width="290" height="7" rx="4" fill="#e9e3d7"/>
+<rect x="798" y="728" width="52" height="31" rx="8" fill="#f0ede5"/><path d="M817 737v13m-5-5 5 5 5-5" stroke="#6c6651" stroke-width="2" fill="none" stroke-linecap="round"/>
+<rect x="945" y="245" width="425" height="600" rx="20" fill="#fbfaf5" stroke="#ded8ca" filter="url(#shadow)"/>
+<text x="980" y="298" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#17150f">Devices</text>
+<text x="980" y="329" font-family="Arial,sans-serif" font-size="14" fill="#77705d">Browsers currently open in this session.</text>
+<rect x="980" y="361" width="355" height="77" rx="13" fill="#f8f5ee" stroke="#ded8ca"/>
+<rect x="998" y="378" width="42" height="42" rx="11" fill="#f7e2d6"/><path d="M1010 391h18m-9-8 9 8-9 8" stroke="#b53407" fill="none" stroke-width="2"/>
+<text x="1055" y="391" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#17150f">Owner of this session</text>
+<text x="1055" y="414" font-family="Arial,sans-serif" font-size="12" fill="#77705d">This device · localhost</text>
+<rect x="980" y="452" width="355" height="70" rx="13" fill="#fffefa" stroke="#e5dfd0"/>
+<circle cx="1019" cy="487" r="17" fill="#e8e4da"/><rect x="1011" y="480" width="16" height="14" rx="2" fill="none" stroke="#6c6651" stroke-width="1.7"/>
+<text x="1055" y="482" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#17150f">Connected device 1</text>
+<text x="1055" y="504" font-family="Arial,sans-serif" font-size="12" fill="#77705d">Mobile browser · Online</text>
+<rect x="980" y="548" width="355" height="260" rx="14" fill="#f8f5ee" stroke="#ded8ca"/>
+<text x="1005" y="589" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#17150f">Add a device</text>
+<circle cx="1158" cy="670" r="48" fill="#fffefa" stroke="#ded8ca"/>
+<g stroke="#cf3c08" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M1137 649h13v13h-13zM1167 649h13v13h-13zM1137 679h13v13h-13zM1164 676h6v6h-6zM1176 687h4"/></g>
+<text x="1158" y="751" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#17150f">Scan to connect</text>
+<text x="1158" y="775" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#77705d">Same Wi-Fi or hotspot</text>
+<text x="70" y="887" font-family="Arial,sans-serif" font-size="13" fill="#857e6b">ILLUSTRATIVE PRODUCT PREVIEW · POCKETBEAM</text>
+</svg>

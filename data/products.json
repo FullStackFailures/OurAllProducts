@@ -52,6 +52,65 @@
       "screenshots": []
     },
     {
+      "id": "pocketbeam",
+      "title": "PocketBeam",
+      "description": "Private, cross-platform file transfer between your devices over the same trusted Wi-Fi or hotspot. No account or cloud relay.",
+      "type": "tool",
+      "url": "https://github.com/FullStackFailures/PocketBeam",
+      "icon": "assets/icons/pocketbeam.svg",
+      "version": "v3.2.2",
+      "price": "Free",
+      "badge": "Open Source",
+      "button": "Open Repo",
+      "details": [
+        "PocketBeam turns one device into a private local-network transfer host. Connect Windows, Linux, macOS, Android (with Termux), iPhone and iPad browsers over the same trusted Wi-Fi network or personal hotspot. Files stay on the host device; PocketBeam does not use a cloud relay.",
+        "Send multiple files in resumable chunks, pause or resume active transfers, cancel incomplete uploads, and browse the host library from connected devices. Pair through a private QR code or session key. Every host restart creates a fresh session, while the library remains stored locally."
+      ],
+      "features": [
+        "Cross-platform local-network transfers across desktop and mobile browsers",
+        "Multi-file uploads with resumable 4 MiB chunks and parallel chunk processing",
+        "Pause, resume, retry and cancel controls for transfers",
+        "Host-side library with search, preview, download and delete",
+        "QR pairing, manual session-key entry and connected-device presence",
+        "Shared text, links and saved notes",
+        "Fresh session key and ID whenever the host restarts",
+        "No account, cloud storage, subscription or runtime npm dependencies"
+      ],
+      "tags": [
+        "local file transfer",
+        "LAN",
+        "Wi-Fi",
+        "cross-platform",
+        "Windows",
+        "Linux",
+        "macOS",
+        "Android",
+        "Termux",
+        "iPhone",
+        "iPad",
+        "Node.js",
+        "open source",
+        "private file sharing"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/ProductImages/PocketBeam/pocketbeam-workspace.svg",
+          "alt": "Illustrative PocketBeam desktop workspace preview showing the send area, transfer queue and connected devices",
+          "caption": "Workspace preview — Send files and monitor connected devices"
+        },
+        {
+          "src": "assets/ProductImages/PocketBeam/pocketbeam-library.svg",
+          "alt": "Illustrative PocketBeam library preview showing received files with search and download controls",
+          "caption": "Library preview — Browse files stored on the host"
+        },
+        {
+          "src": "assets/ProductImages/PocketBeam/pocketbeam-pairing.svg",
+          "alt": "Illustrative PocketBeam mobile pairing screen showing session-key entry and QR scanning options",
+          "caption": "Pairing preview — Join with a session key or QR scan"
+        }
+      ]
+    },
+    {
       "title": "ProblemsHub",
       "description": "A free, no-signup platform where people share real problems, vote “Me too”, and help builders discover what is worth solving.",
       "type": "website",

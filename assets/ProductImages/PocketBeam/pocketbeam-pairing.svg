@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1120" viewBox="0 0 560 1120">
+<rect width="560" height="1120" rx="42" fill="#ebe7dc"/>
+<rect x="18" y="18" width="524" height="1084" rx="32" fill="#fbfaf5" stroke="#d6cfbf" stroke-width="2"/>
+<rect x="223" y="37" width="114" height="9" rx="5" fill="#d8d1c2"/>
+<rect x="54" y="82" width="48" height="48" rx="13" fill="#f3f0e8" stroke="#e5dfd0"/>
+<circle cx="69" cy="106" r="6" fill="#ff7a3d"/><path d="M82 106h12m-5-6 6 6-6 6" stroke="#17150f" stroke-width="3" stroke-linecap="round" fill="none"/>
+<text x="117" y="113" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17150f">PocketBeam</text>
+<text x="54" y="210" font-family="Arial,sans-serif" font-size="38" font-weight="700" fill="#17150f">Join a session.</text>
+<text x="54" y="250" font-family="Arial,sans-serif" font-size="17" fill="#6c6651">Connect to a host on your local network.</text>
+<rect x="54" y="296" width="452" height="224" rx="18" fill="#f7f4ec" stroke="#ddd6c7"/>
+<circle cx="280" cy="369" r="48" fill="#f7e2d6"/><path d="M258 369h44m-18-18 18 18-18 18" stroke="#b53407" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="280" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#17150f">Pair this device</text>
+<text x="280" y="481" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#77705d">Use the key or scan the host's QR code.</text>
+<text x="54" y="582" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#17150f">Paste session key</text>
+<rect x="54" y="602" width="452" height="66" rx="12" fill="#fffefa" stroke="#bdb69f" stroke-width="2"/>
+<text x="78" y="643" font-family="monospace" font-size="15" fill="#8a836f">Enter the host session key…</text>
+<rect x="54" y="695" width="452" height="63" rx="12" fill="#17150f"/>
+<circle cx="89" cy="726" r="12" stroke="#f3f0e8" stroke-width="2" fill="none"/><path d="M89 713v8m-10 10 5-5m10 5-5-5" stroke="#f3f0e8" stroke-width="2" fill="none" stroke-linecap="round"/>
+<text x="280" y="733" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#f3f0e8">Scan QR code</text>
+<rect x="54" y="774" width="452" height="63" rx="12" fill="#f7e2d6" stroke="#e8c6b4"/>
+<path d="M82 795v22m-11-11h22" stroke="#b53407" stroke-width="2.5" stroke-linecap="round"/>
+<text x="280" y="812" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#9d2e05">Take photo of QR</text>
+<text x="54" y="898" font-family="Arial,sans-serif" font-size="14" fill="#77705d">Both devices should be on the same Wi-Fi</text>
+<text x="54" y="922" font-family="Arial,sans-serif" font-size="14" fill="#77705d">network or personal hotspot.</text>
+<rect x="54" y="970" width="452" height="70" rx="13" fill="#e7f3e9"/><circle cx="84" cy="1005" r="6" fill="#2b7a4b"/><text x="105" y="1000" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#2b7a4b">Private local session</text><text x="105" y="1022" font-family="Arial,sans-serif" font-size="12" fill="#447052">No account or cloud relay required</text>
+<text x="280" y="1076" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#857e6b">ILLUSTRATIVE PRODUCT PREVIEW · POCKETBEAM</text>
+</svg>
