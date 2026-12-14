@@ -63,7 +63,7 @@
       "badge": "Open Source",
       "button": "Open Repo",
       "details": [
-        "PocketBeam turns one device into a private local-network transfer host. Connect Windows, Linux, macOS, Android (with Termux), iPhone and iPad browsers over the same trusted Wi-Fi network or personal hotspot. Files stay on the host device; PocketBeam does not use a cloud relay.",
+        "PocketBeam turns one device into a private local-network transfer host. Connect Windows, Linux, macOS, Android (with Termux), iPhone and iPad browsers over the same trusted Wi-Fi network or personal hotspot. It is 100% Local so the Files stay on the host device; PocketBeam does not use a cloud relay.",
         "Send multiple files in resumable chunks, pause or resume active transfers, cancel incomplete uploads, and browse the host library from connected devices. Pair through a private QR code or session key. Every host restart creates a fresh session, while the library remains stored locally."
       ],
       "features": [
