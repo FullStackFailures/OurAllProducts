@@ -264,6 +264,7 @@
       "description": "An automated Telegram media publishing and file-delivery bot for movies, web series and other digital content. Organize media, publish structured posts to a public supergroup, and deliver files through Telegram deep links with GPLinks integration.",
       "type": "tool",
       "url": "https://t.me/StreamVerseOG_Bot",
+      "icon": "assets/icons/streamverseog.png",
       "price": "Free",
       "badge": "Telegram Automation",
       "button": "Open Bot",
