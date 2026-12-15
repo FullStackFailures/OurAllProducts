@@ -29,7 +29,7 @@ There are currently **six projects** in the catalogue:
 | **PocketBeam** | Private, cross-platform local-network file transfer with resumable uploads, QR pairing, and a host-side library. | Tool | v3.2.2 · Free · [Open Repo](https://github.com/FullStackFailures/PocketBeam) |
 | **ProblemsHub** | A community where people share problems, vote “Me too”, and discuss possible solutions. | Website | Free · [Visit ProblemsHub](https://problemshub.vercel.app/) |
 | **Sus Among-Us** | A community-powered suspicious-activity reporting app for Mumbai-area railway stations. | Android | v1.0 · 66 MB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/v1.0.0) |
-| **Frames Widget** | A customizable Android home-screen photo frame with device albums, optional Google Photos import and eight frame styles. | Android | v1.1.0 · 2.8 MB · Free · [Download APK](https://github.com/FullStackFailures/OurAllProducts/releases/tag/FramesWidget_v1.1.0) · [Source](https://github.com/FullStackFailures/FramesWidget) |
+| **Frame Widget** | Bring a personal photo touch to your Android home screen with a photo widget. | Android | v6.0 · 105 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0) |
 | **Ransomware** | A controlled ransomware-style lock-screen simulation for cybersecurity demonstrations. | Windows demo | v1.0 · 1.82 KB · Free · [View release](https://github.com/FullStackFailures/OurAllProducts/releases/tag/ransomware.v1.0.0) |
 
 Product information is maintained in the catalogue data. Versions, sizes, prices, and labels may change as projects are updated.
@@ -132,7 +132,6 @@ Example:
 | **icon** | Optional | Relative image path or an HTTP(S) image URL |
 | **price** | Optional | Price label, such as **Free** |
 | **version** | Optional | Version label, such as **v1.0** |
-| **repoUrl** | Optional | Source repository URL. When provided, the product detail page shows a **View source code** link. |
 | **size** | Optional | File or download size, such as **66 MB** |
 | **tags** | Optional | Extra search terms for the product |
 | **badge** | Optional | Custom text displayed in the product badge, such as **Latest**, **Updated**, or **Viral**. Use an empty string (**""**) or whitespace to hide the badge. |
@@ -144,7 +143,7 @@ Example:
 
 Every catalogue card opens a dedicated page using **product.html?id=PRODUCT_ID**. Each product page can show the product icon, custom badge, description, additional details, feature highlights, available metadata, and its CTA button.
 
-Use a stable **id** for each product. The detail page uses that ID to find the right product in **data/products.json**. The catalogue card itself never opens the external destination directly; the destination is opened from the CTA on the detail page. When a product has a **repoUrl**, its detail page also displays a separate source-code link.
+Use a stable **id** for each product. The detail page uses that ID to find the right product in **data/products.json**. The catalogue card itself never opens the external destination directly; the destination is opened from the CTA on the detail page.
 
 #### Add screenshots
 
