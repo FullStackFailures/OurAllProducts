@@ -209,7 +209,7 @@
       "title": "Frames Widget",
       "description": "Turn your Android home screen into a personal photo frame. Rotate pictures from selected device albums or import chosen Google Photos images, with eight frame styles and a timer you control.",
       "type": "apk",
-      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/download/FramesWidget_v1.1.0/FramesWidget-v1.1.0-debug.apk",
+      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/FramesWidget_v1.1.0",
       "repoUrl": "https://github.com/FullStackFailures/FramesWidget",
       "icon": "assets/icons/frames-widget.svg",
       "version": "v1.1.0",
