@@ -31,22 +31,21 @@
   "products": [
     {
       "title": "StreamVerseOG",
-      "description": "A Telegram entertainment community for movies, series, anime, and more.",
+      "description": "A Telegram entertainment community for movies, series, anime, and more FOR FREE.",
       "type": "other",
       "url": "https://t.me/+gM8qYrBxoVs0NTA1",
       "icon": "assets/icons/streamverseog.png",
       "featured": true,
-      "badge": "Telegram Bot - Just Launched",
+      "badge": "FREE ENTERTAINMENT GROUP",
       "button": "Join Telegram",
       "id": "streamverseog",
       "details": [
-        "StreamVerseOG brings its entertainment community together on Telegram. Join the group to explore the posts, media updates, and collections shared by its members.",
-        "The catalogue is organized around Telegram posts and an indexed media experience. Open the group invite to see the community and its currently available content."
+        "StreamVerseOG brings entertainment community together on Telegram. Join the group to explore latest movies, series, anime, and many more contents on telegram group free to download.",
+        "Unavailable entertainment can be requested on the GC of the group, after the request seen by the Admin the content will be added in the group ASAP."
       ],
       "features": [
         "Telegram-based community access",
-        "Movies, series, anime, and more",
-        "Media posts organized for browsing",
+        "Avalibility of Movies, series, anime, and more FOR FREE",
         "Accessible through Telegram on mobile or desktop"
       ],
       "screenshots": []
