@@ -52,6 +52,53 @@
       "screenshots": []
     },
     {
+      "title": "ProblemsHub",
+      "description": "A free, no-signup platform where people share real problems, vote “Me too”, and help builders discover what is worth solving.",
+      "type": "website",
+      "url": "https://problemshub.vercel.app",
+      "price": "Free",
+      "icon": "assets/icons/problemshub.png",
+      "featured": true,
+      "badge": "Useful",
+      "button": "Explore Site",
+      "id": "problemshub",
+      "details": [
+        "ProblemsHub turns everyday frustrations into a public list of real problems. Anyone can post an issue without creating an account, and people who face the same thing can vote “Me too” to show that the problem matters to them.",
+        "Builders can explore the most-felt problems, search and filter by category or status, read discussions, and spot ideas backed by real demand. As a problem moves from Open to Being built or Solved, the community can follow its progress."
+      ],
+      "features": [
+        "Post a problem without signing up",
+        "“Me too” votes show how many people relate",
+        "Browse the most-felt problems and ranked problem lists",
+        "Search, sort, and filter by category or status",
+        "Open full problem pages with comments and discussion",
+        "Builders can discover validated problems and connect with posters",
+        "Follow progress as ideas move from Open to Being built or Solved"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-home.png",
+          "alt": "ProblemsHub desktop homepage showing the product message and a featured problem",
+          "caption": "Homepage — Got a problem? Let a builder fix it."
+        },
+        {
+          "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-home.png",
+          "alt": "ProblemsHub homepage displayed on a mobile phone",
+          "caption": "ProblemsHub on mobile"
+        },
+        {
+          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-explore.png",
+          "alt": "ProblemsHub desktop Explore Problems page with search, filters and listings",
+          "caption": "Explore problems — search, filters and listings"
+        },
+        {
+          "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-how-it-works.png",
+          "alt": "ProblemsHub mobile explanation of how a problem becomes a product",
+          "caption": "How a problem becomes a product"
+        }
+      ]
+    },
+    {
       "id": "pocketbeam",
       "title": "PocketBeam",
       "description": "Private, cross-platform file transfer between your devices over the same trusted Wi-Fi or hotspot. No account or cloud relay.",
@@ -107,53 +154,6 @@
           "src": "assets/ProductImages/PocketBeam/pocketbeam-pairing.png",
           "alt": "Illustrative PocketBeam mobile pairing screen showing session-key entry and QR scanning options",
           "caption": "Pairing preview — Join with a session key or QR scan"
-        }
-      ]
-    },
-    {
-      "title": "ProblemsHub",
-      "description": "A free, no-signup platform where people share real problems, vote “Me too”, and help builders discover what is worth solving.",
-      "type": "website",
-      "url": "https://problemshub.vercel.app",
-      "price": "Free",
-      "icon": "assets/icons/problemshub.png",
-      "featured": true,
-      "badge": "Useful",
-      "button": "Explore Site",
-      "id": "problemshub",
-      "details": [
-        "ProblemsHub turns everyday frustrations into a public list of real problems. Anyone can post an issue without creating an account, and people who face the same thing can vote “Me too” to show that the problem matters to them.",
-        "Builders can explore the most-felt problems, search and filter by category or status, read discussions, and spot ideas backed by real demand. As a problem moves from Open to Being built or Solved, the community can follow its progress."
-      ],
-      "features": [
-        "Post a problem without signing up",
-        "“Me too” votes show how many people relate",
-        "Browse the most-felt problems and ranked problem lists",
-        "Search, sort, and filter by category or status",
-        "Open full problem pages with comments and discussion",
-        "Builders can discover validated problems and connect with posters",
-        "Follow progress as ideas move from Open to Being built or Solved"
-      ],
-      "screenshots": [
-        {
-          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-home.png",
-          "alt": "ProblemsHub desktop homepage showing the product message and a featured problem",
-          "caption": "Homepage — Got a problem? Let a builder fix it."
-        },
-        {
-          "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-home.png",
-          "alt": "ProblemsHub homepage displayed on a mobile phone",
-          "caption": "ProblemsHub on mobile"
-        },
-        {
-          "src": "assets/ProductImages/ProblemsHub/problemshub-desktop-explore.png",
-          "alt": "ProblemsHub desktop Explore Problems page with search, filters and listings",
-          "caption": "Explore problems — search, filters and listings"
-        },
-        {
-          "src": "assets/ProductImages/ProblemsHub/problemshub-mobile-how-it-works.png",
-          "alt": "ProblemsHub mobile explanation of how a problem becomes a product",
-          "caption": "How a problem becomes a product"
         }
       ]
     },
@@ -257,6 +257,52 @@
           "caption": "Wavy & scalloped — Choose a softer silhouette"
         }
       ]
+    },
+    {
+      "id": "streamversebot",
+      "title": "StreamVerseBot",
+      "description": "An automated Telegram media publishing and file-delivery bot for movies, web series and other digital content. Organize media, publish structured posts to a public supergroup, and deliver files through Telegram deep links with GPLinks integration.",
+      "type": "tool",
+      "url": "https://t.me/StreamVerseOG_Bot",
+      "price": "Free",
+      "badge": "Telegram Automation",
+      "button": "Open Bot",
+      "details": [
+        "StreamVerseBot is a Telegram-based media publishing and distribution system built to simplify sharing movies, web series and other digital files. Administrators use the guided /makepost workflow to create structured Movie or Series posts, providing information such as posters, titles, languages and available video qualities. The bot organizes the publishing process and presents content through a public Telegram supergroup.",
+        "Behind the scenes, the system separates content publishing, file management and member-facing delivery through dedicated Telegram groups. A private MiddleMan group handles the file-routing workflow, while optional mirror groups support recovery and republishing operations. MongoDB maintains application data, and GPLinks.com API integration generates shortened links for the delivery workflow. Users can interact with the Telegram bot to access published content without manually searching through storage groups."
+      ],
+      "features": [
+        "Guided /makepost workflow for creating Movie and Series posts",
+        "Poster, title, language and quality metadata collection",
+        "Structured media publishing to a public Telegram supergroup",
+        "Private MiddleMan group architecture for file management and routing",
+        "Support for multiple configurable mirror groups and recovery workflows",
+        "GPLinks.com API integration for shortened download links",
+        "Telegram deep-link-based file delivery",
+        "MongoDB-backed application data and content management",
+        "Publishing and republishing tools for administrators",
+        "Automated media indexing and split-archive processing",
+        "Centralized Telegram bot interface for members and administrators"
+      ],
+      "tags": [
+        "Telegram",
+        "Telegram Bot",
+        "Movie Bot",
+        "Series Bot",
+        "Media Management",
+        "File Sharing",
+        "File Delivery",
+        "Telegram Automation",
+        "MiddleMan",
+        "Supergroup",
+        "GPLinks API",
+        "MongoDB",
+        "Node.js",
+        "Media Publishing",
+        "Deep Links",
+        "Automation"
+      ],
+      "screenshots": []
     },
     {
       "title": "Ransomware",
