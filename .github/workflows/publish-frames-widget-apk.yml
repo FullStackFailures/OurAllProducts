@@ -1,0 +1,111 @@
+name: Publish Frames Widget APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "data/products.json"
+      - "assets/icons/frames-widget.svg"
+      - "assets/ProductImages/FramesWidget/**"
+      - "product.html"
+      - "assets/product.js"
+      - ".github/workflows/publish-frames-widget-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-frames-widget-apk
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Replace legacy Frame Widget APK release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SOURCE_REPOSITORY: FullStackFailures/FramesWidget
+      SOURCE_ARTIFACT_ID: "16880594487"
+      TARGET_REPOSITORY: FullStackFailures/OurAllProducts
+      OLD_RELEASE_TAG: FrameWidget_v6.0.0
+      NEW_RELEASE_TAG: FramesWidget_v1.1.0
+      APK_NAME: FramesWidget-v1.1.0-debug.apk
+
+    steps:
+      - name: Check out catalogue
+        uses: actions/checkout@v4
+
+      - name: Download and verify the Frames Widget CI artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist artifact
+          curl --fail --location --retry 3 --retry-delay 2 \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${SOURCE_REPOSITORY}/actions/artifacts/${SOURCE_ARTIFACT_ID}/zip" \
+            --output artifact/frames-widget-artifact.zip
+          unzip -q artifact/frames-widget-artifact.zip -d artifact/unpacked
+          test -s "artifact/unpacked/${APK_NAME}"
+          test -s "artifact/unpacked/SHA256SUMS.txt"
+          expected="$(awk 'NR == 1 { print $1 }' artifact/unpacked/SHA256SUMS.txt)"
+          actual="$(sha256sum "artifact/unpacked/${APK_NAME}" | awk '{ print $1 }')"
+          test "$expected" = "$actual"
+          cp "artifact/unpacked/${APK_NAME}" "dist/${APK_NAME}"
+          cp "artifact/unpacked/SHA256SUMS.txt" dist/SHA256SUMS.txt
+          echo "Verified APK SHA-256: $actual"
+
+      - name: Prepare release notes
+        shell: bash
+        run: |
+          cat > dist/release-notes.md <<'NOTES'
+          # Frames Widget v1.1.0
+
+          Make your Android home screen personal with a photo frame widget. Choose device albums, optionally import selected photos with Google Photos Picker, select one of eight frame styles, and set a shuffle interval.
+
+          - Android 8.0 (API 26) and newer
+          - Eight frame styles
+          - Shuffle interval from 3 seconds to 7 days
+          - Tap the widget to skip to another photo
+          - Free debug APK for sideloading and testing
+
+          **Signing:** This is a debug-signed APK for testing, not a Google Play release.
+          NOTES
+
+      - name: Remove the legacy APK release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$OLD_RELEASE_TAG" --repo "$TARGET_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$OLD_RELEASE_TAG" --repo "$TARGET_REPOSITORY" --yes --cleanup-tag
+          fi
+          if gh release view "$NEW_RELEASE_TAG" --repo "$TARGET_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "$NEW_RELEASE_TAG" --repo "$TARGET_REPOSITORY" --yes --cleanup-tag
+          fi
+
+      - name: Publish the new Frames Widget APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$NEW_RELEASE_TAG" \
+            "dist/${APK_NAME}#Frames Widget v1.1.0 APK" \
+            "dist/SHA256SUMS.txt#SHA-256 checksum" \
+            --repo "$TARGET_REPOSITORY" \
+            --title "Frames Widget v1.1.0" \
+            --notes-file dist/release-notes.md \
+            --latest
+
+      - name: Verify published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release view "$NEW_RELEASE_TAG" --repo "$TARGET_REPOSITORY" \
+            --json name,tagName,assets,url

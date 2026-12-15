@@ -102,6 +102,15 @@ function configureCta(anchor){
 configureCta($("product-cta"));
 configureCta($("product-cta-secondary"));
 
+const repoLink = $("product-repo-link");
+const repoUrl = typeof product.repoUrl === "string" ? product.repoUrl.trim() : "";
+if (repoUrl.startsWith("https://")) {
+  repoLink.href = repoUrl;
+  repoLink.target = "_blank";
+  repoLink.rel = "noopener noreferrer";
+  repoLink.hidden = false;
+}
+
 const details=Array.isArray(product.details)
   ?product.details
   :(typeof product.details==="string"?[product.details]:[description]);

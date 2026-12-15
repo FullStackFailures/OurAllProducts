@@ -205,27 +205,55 @@
       ]
     },
     {
-      "title": "Frame Widget",
-      "description": "Bring a personal photo touch to your Android home screen with Frame Widget.",
+      "id": "frames-widget",
+      "title": "Frames Widget",
+      "description": "Turn your Android home screen into a personal photo frame. Rotate pictures from selected device albums or import chosen Google Photos images, with eight frame styles and a timer you control.",
       "type": "apk",
-      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0",
-      "icon": "assets/icons/Framewidget.png",
-      "version": "v6.0",
-      "size": "105 KB",
+      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/download/FramesWidget_v1.1.0/FramesWidget-v1.1.0-debug.apk",
+      "repoUrl": "https://github.com/FullStackFailures/FramesWidget",
+      "icon": "assets/icons/frames-widget.svg",
+      "version": "v1.1.0",
+      "size": "2.8 MB",
       "price": "Free",
-      "badge": "Android Customization",
-      "button": "Get APK",
-      "id": "frame-widget",
+      "badge": "Latest Release",
+      "button": "Download APK",
       "details": [
-        "Frame Widget is a lightweight Android home-screen photo widget built around one simple idea: make your home screen look like you.",
-        "Add a personal visual touch to your Android setup with a photo displayed right on your home screen."
+        "Frames Widget is an Android home-screen photo widget for people who want their favourite pictures to feel like part of their phone's layout. Choose the albums you want to display, select a frame shape, set the shuffle interval and place the widget on your home screen.",
+        "Use photos already on your device without setting up a cloud account, or optionally import selected pictures with Google Photos Picker. Imported copies are stored in the app's private storage; the app does not change or delete the originals in Gallery or Google Photos."
       ],
       "features": [
-        "Personalize your Android home screen",
-        "Photo-widget experience",
-        "Lightweight APK download"
+        "Eight frame styles: Rounded, Squircle, Circle, Arch, Polaroid, Flower, Heart and Star",
+        "Select the device albums that appear in the widget",
+        "Optional Google Photos Picker import for selected cloud-library pictures",
+        "Set a shuffle interval from 3 seconds up to 7 days",
+        "Tap the widget to skip to another picture",
+        "Resizable Android home-screen widget",
+        "App-private storage for imported Google Photos pictures",
+        "Android 8.0 (API 26) and newer"
       ],
-      "screenshots": []
+      "tags": [
+        "Android",
+        "Android widget",
+        "photo widget",
+        "home screen customization",
+        "photo frame",
+        "Kotlin",
+        "Google Photos Picker",
+        "personalization",
+        "free Android app"
+      ],
+      "screenshots": [
+        {
+          "src": "assets/ProductImages/FramesWidget/frames-widget-setup.svg",
+          "alt": "Illustrative Frames Widget app setup screen showing device album selection, Google Photos import, shuffle interval and frame style options",
+          "caption": "Set up your frame — choose albums, photo source and shuffle interval (illustrative preview)"
+        },
+        {
+          "src": "assets/ProductImages/FramesWidget/frames-widget-styles.svg",
+          "alt": "Illustrative preview of the eight photo frame styles available in Frames Widget",
+          "caption": "Eight ways to display your photos — frame-style preview"
+        }
+      ]
     },
     {
       "title": "Ransomware",
