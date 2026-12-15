@@ -225,7 +225,38 @@
         "Photo-widget experience",
         "Lightweight APK download"
       ],
-      "screenshots": []
+      "screenshots": [
+        {
+          "src": "assets/ProductImages/FramesWidget/frame-widget-setup.webp",
+          "alt": "Frame Widget setup screen showing album selection and the option to add photos from Google Photos",
+          "caption": "Setup — Choose device albums or add photos"
+        },
+        {
+          "src": "assets/ProductImages/FramesWidget/frame-widget-cards-and-borders.webp",
+          "alt": "Frame Widget frame selector displaying cards and decorative border designs",
+          "caption": "Cards & borders — Browse decorative photo frames"
+        },
+        {
+          "src": "assets/ProductImages/FramesWidget/frame-widget-shuffle-options.webp",
+          "alt": "Frame Widget frame selector and shuffle interval options",
+          "caption": "Shuffle controls — Set how often photos change"
+        },
+        {
+          "src": "assets/ProductImages/FramesWidget/frame-widget-fun-shapes.webp",
+          "alt": "Frame Widget frame selector displaying fun shapes including heart, cloud and floral styles",
+          "caption": "Fun shapes — Add a playful photo frame"
+        },
+        {
+          "src": "assets/ProductImages/FramesWidget/frame-widget-ornamental-tiles.webp",
+          "alt": "Frame Widget frame selector displaying ornamental tile-inspired photo frames",
+          "caption": "Ornamental tiles — Explore geometric frame designs"
+        },
+        {
+          "src": "assets/ProductImages/FramesWidget/frame-widget-wavy-and-scalloped.webp",
+          "alt": "Frame Widget frame selector displaying wavy and scalloped photo frame designs",
+          "caption": "Wavy & scalloped — Choose a softer silhouette"
+        }
+      ]
     },
     {
       "title": "Ransomware",
