@@ -205,10 +205,10 @@
       ]
     },
     {
-      "title": "Frame Widget",
+      "title": "Frames Widget",
       "description": "Bring a personal photo touch to your Android home screen with Frame Widget.",
       "type": "apk",
-      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/FrameWidget_v6.0.0",
+      "url": "https://github.com/FullStackFailures/OurAllProducts/releases/tag/FramesWidget_v1.1.0",
       "icon": "assets/icons/Framewidget.png",
       "version": "v6.0",
       "size": "105 KB",
