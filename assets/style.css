@@ -487,3 +487,19 @@ img,svg,video{max-width:100%}
   .brand b{font-size:11px}
   .brand small{font-size:6.5px}
 }
+
+
+/* Give the desktop support link a quiet primary-action treatment too. */
+@media(min-width:651px){
+  .topnav a[href="buyusavadapav.html"]{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:8px 13px;margin:-8px -2px;
+    border:1px solid #ff555566;border-radius:999px;
+    background:#ff2d2d12;color:#ff7777;font-weight:850;
+    transition:background .18s,border-color .18s,transform .18s;
+  }
+  .topnav a[href="buyusavadapav.html"]:hover{
+    background:#ff2d2d24;border-color:#ff5555;color:#fff;
+    transform:translateY(-1px);
+  }
+}
