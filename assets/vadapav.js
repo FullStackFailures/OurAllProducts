@@ -58,8 +58,8 @@
       qrContainer.replaceChildren();
       new window.QRCode(qrContainer, {
         text: qrUri,
-        width: 236,
-        height: 236,
+        width: 220,
+        height: 220,
         colorDark: "#10131c",
         colorLight: "#ffffff",
         correctLevel: window.QRCode.CorrectLevel.M
