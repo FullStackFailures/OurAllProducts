@@ -450,3 +450,40 @@ img,svg,video{max-width:100%}
     max-width:none;
   }
 }
+
+
+/* Prominent mobile-only support shortcut in the homepage header */
+.mobile-vadapav-cta{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  flex:none;
+  min-height:39px;
+  padding:0 12px;
+  border:1px solid #ff5555;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff2d2d,#d91f35);
+  color:#fff;
+  box-shadow:0 4px 0 #751b29,0 8px 20px #ff2d2d22;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.mobile-vadapav-cta span{font-size:13px;line-height:1}
+.mobile-vadapav-cta:active{transform:translateY(2px);box-shadow:0 2px 0 #751b29}
+@media(max-width:650px){
+  .topbar{gap:9px}
+  .mobile-vadapav-cta{display:inline-flex;margin-left:auto}
+  .topbar .share{flex:none}
+  .brand{min-width:0;gap:8px}
+  .brand-copy{min-width:0}
+  .brand b{font-size:12px;white-space:nowrap}
+  .brand small{font-size:7px;white-space:nowrap}
+}
+@media(max-width:360px){
+  .mobile-vadapav-cta{padding:0 9px;font-size:10px}
+  .brand b{font-size:11px}
+  .brand small{font-size:6.5px}
+}
