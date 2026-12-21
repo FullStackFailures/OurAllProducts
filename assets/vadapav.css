@@ -267,3 +267,10 @@
   .vp-qr{width:min(204px,100%)}
   #vp-qr img,#vp-qr canvas{width:204px!important;height:204px!important}
 }
+
+
+/* QRCodeJS creates both a canvas and an image; it hides the canvas inline
+   after converting it to an image. Keep that canvas hidden or it duplicates
+   the QR and makes the payment card appear to overflow. */
+#vp-qr canvas{display:none!important}
+#vp-qr img{display:block!important}
