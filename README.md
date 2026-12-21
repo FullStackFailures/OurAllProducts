@@ -36,6 +36,10 @@ Product information is maintained in the catalogue data. Versions, sizes, prices
 
 > **Safety note:** Ransomware is a demonstration project, not a tool to use on everyday files or devices. Only inspect or test security demonstrations in an isolated, disposable environment.
 
+## Support the builders
+
+The standalone **[Buy us a Vadapav 😋](https://fullstackfailures.github.io/OurAllProducts/buyusavadapav.html)** page lets visitors support the people behind these projects using direct UPI links, preset contributions, a QR code, and UPI ID copying. It is a static page; payments are handled by the visitor's chosen UPI app and no payment credentials or transaction records are stored by this repository.
+
 ## Explore the website
 
 **[Open Our Products](https://fullstackfailures.github.io/OurAllProducts/)**
@@ -76,9 +80,9 @@ This section explains how to maintain the catalogue and publish updates. It is d
 
 | Path | Purpose |
 |---|---|
-| **index.html** | Main catalogue page structure and metadata |
+| **index.html** | Main catalogue page structure and metadata |\n| **buyusavadapav.html** | Standalone support page with UPI contribution options and QR code |
 | **product.html** | Shared product detail page template, selected using a product ID in the URL |
-| **assets/product.js** | Loads product details, metadata, CTA labels, highlights, and optional screenshot galleries |
+| **assets/product.js** | Loads product details, metadata, CTA labels, highlights, and optional screenshot galleries |\n| **assets/vadapav.js** | Builds UPI payment links, renders the QR code, and handles UPI ID copying |\n| **assets/vadapav.css** | Responsive styling scoped to the support page |
 | **assets/style.css** | Layout, colors, responsive styling, and visual design |
 | **assets/app.js** | Loads JSON data and renders product cards, search, and filters |
 | **assets/logo.png** | Site logo |
