@@ -15,15 +15,26 @@
   let data;
   let activeType = "all";
   let query = "";
+  let firstRender = true;
 
-  const toast = (message) => {
-    const node = $("toast");
-    if (!node) return;
-    node.textContent = message;
-    node.classList.add("on");
-    window.clearTimeout(toast.timer);
-    toast.timer = window.setTimeout(() => node.classList.remove("on"), 2300);
-  };
+  function setState(state) {
+    grid.dataset.state = state;
+    grid.setAttribute("aria-busy", String(state === "loading"));
+    searchInput.disabled = state !== "ready";
+    if (state !== "ready") empty.hidden = true;
+    if (state === "loading") grid.innerHTML = '<div class="skeleton"></div>'.repeat(6);
+    if (state === "error") {
+      grid.innerHTML = '<div class="catalogue-error" role="alert"><p>The catalogue didn\'t load. Check your connection.</p><button type="button" class="button button-primary">Try again</button></div>';
+      grid.querySelector("button").addEventListener("click", init);
+    }
+  }
+
+  function syncUrl() {
+    const url = new URL(location.href);
+    activeType === "all" ? url.searchParams.delete("type") : url.searchParams.set("type", activeType);
+    query ? url.searchParams.set("q", query) : url.searchParams.delete("q");
+    history.replaceState(history.state, "", url);
+  }
 
   function productId(product) {
     return product.id || (product.title || "product")
@@ -38,7 +49,7 @@
     anchor.className = "product-card";
     anchor.href = "product.html?id=" + encodeURIComponent(productId(product));
     anchor.setAttribute("aria-label", "View details for " + (product.title || "product"));
-    anchor.dataset.reveal = "up";
+    if (firstRender) anchor.dataset.reveal = "up";
     anchor.style.setProperty("--card-index", String(index % 10));
 
     const header = document.createElement("div");
@@ -56,6 +67,7 @@
       image.decoding = "async";
       image.width = 60;
       image.height = 60;
+      image.addEventListener("error", () => { image.src = "assets/favicon-192.png"; }, { once: true });
       icon.append(image);
     } else {
       icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
@@ -108,7 +120,7 @@
 
   function render() {
     chips.querySelectorAll("button").forEach((button) => {
-      button.setAttribute("aria-selected", String(button.dataset.key === activeType));
+      button.setAttribute("aria-pressed", String(button.dataset.key === activeType));
     });
 
     const products = Array.isArray(data.products) ? data.products : [];
@@ -132,10 +144,13 @@
     const heroCount = $("project-count");
     if (heroCount) heroCount.textContent = String(products.length).padStart(2, "0");
 
+    firstRender = false;
+    syncUrl();
     if (window.siteExperience?.observe) window.siteExperience.observe(grid);
   }
 
   async function init() {
+    setState("loading");
     try {
       const responses = await Promise.all([
         fetch("data/site.json", { cache: "no-cache" }),
@@ -145,7 +160,7 @@
       [site, data] = await Promise.all(responses.map((response) => response.json()));
     } catch (error) {
       console.error("Could not load product catalogue:", error);
-      grid.innerHTML = '<p class="catalogue-error">The catalogue could not load. Please refresh the page.</p>';
+      setState("error");
       return;
     }
 
@@ -164,10 +179,9 @@
       const button = document.createElement("button");
       button.className = "chip";
       button.type = "button";
-      button.role = "tab";
       button.dataset.key = key;
       button.textContent = label;
-      button.setAttribute("aria-selected", String(key === "all"));
+      
       button.addEventListener("click", () => {
         activeType = key;
         render();
@@ -175,6 +189,8 @@
       chips.append(button);
     };
 
+    chips.replaceChildren();
+    chips.setAttribute("role", "group");
     createFilter("all", "All builds");
     allTypes.forEach((key) => createFilter(key, (types[key] || {}).label || key));
 
@@ -191,25 +207,12 @@
       searchInput.focus();
     });
 
+    const params = new URLSearchParams(location.search);
+    activeType = allTypes.includes(params.get("type")) ? params.get("type") : "all";
+    query = (params.get("q") || "").trim().toLowerCase();
+    searchInput.value = query;
+    setState("ready");
     render();
-  }
-
-  const shareButton = $("share");
-  if (shareButton) {
-    shareButton.addEventListener("click", async () => {
-      const shareData = { title: document.title, url: window.location.href };
-      try {
-        if (navigator.share) await navigator.share(shareData);
-        else if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(window.location.href);
-          toast("Link copied to clipboard");
-        } else {
-          toast("Copy the page URL to share.");
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") toast("Couldn't share this page. Copy its URL instead.");
-      }
-    });
   }
 
   init();

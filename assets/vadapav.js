@@ -50,7 +50,8 @@
   let modalReturnFocus = null;
 
   function openPaymentModal(selection, trigger) {
-    if (!paymentModal) return;
+    if (!paymentModal || !paymentModal.hidden) return;
+    history.pushState({ vpModal: true }, "");
 
     const amount = Number.isFinite(selection.amount) && selection.amount > 0
       ? selection.amount
@@ -121,6 +122,12 @@
   }
 
   function closePaymentModal() {
+    if (paymentModal && !paymentModal.hidden && history.state?.vpModal) history.back();
+    else hidePaymentModal();
+  }
+  window.addEventListener("popstate", () => hidePaymentModal());
+
+  function hidePaymentModal() {
     if (!paymentModal || paymentModal.hidden) return;
     paymentModal.hidden = true;
     paymentModal.setAttribute("aria-hidden", "true");
@@ -152,6 +159,8 @@
       first.focus();
     }
   }
+
+  if (history.state?.vpModal) history.replaceState(null, "");
 
   if (paymentModal) {
     paymentModal.querySelectorAll("[data-vp-modal-dismiss]").forEach((element) => {
@@ -289,7 +298,7 @@
     toast.timer = window.setTimeout(() => node.classList.remove("on"), 2400);
   };
 
-  async function copyText(value, successMessage) {
+  async function copyText(value, successMessage, button) {
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(value);
@@ -306,18 +315,27 @@
         if (!copied) throw new Error("Clipboard unavailable");
       }
       toast(successMessage);
+      if (button) flashCopied(button);
     } catch (error) {
       toast("Copy failed. Please select the text manually.");
     }
   }
 
+  function flashCopied(button) {
+    const label = button.querySelector("span") || button;
+    label.dataset.idle = label.dataset.idle || label.textContent;
+    label.textContent = "Copied";
+    clearTimeout(button.copyTimer);
+    button.copyTimer = setTimeout(() => { label.textContent = label.dataset.idle; }, 2000);
+  }
+
   const copyButton = $("#vp-copy-upi");
   if (copyButton) {
-    copyButton.addEventListener("click", () => copyText(UPI_ID, "UPI ID copied. Chutney not included."));
+    copyButton.addEventListener("click", () => copyText(UPI_ID, "UPI ID copied. Chutney not included.", copyButton));
   }
 
   if (modalCopy) {
-    modalCopy.addEventListener("click", () => copyText(UPI_ID, "UPI ID copied. Now add the chutney."));
+    modalCopy.addEventListener("click", () => copyText(UPI_ID, "UPI ID copied. Now add the chutney.", modalCopy));
   }
 
   const shareButton = $("#vp-share");

@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/refinements.css">
 <link rel="stylesheet" href="assets/site-experience.css">
+<link rel="stylesheet" href="assets/redesign.css">
 </head>
 <body>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -46,6 +47,7 @@
     <a class="button button-primary" href="index.html#products">Back to products</a>
   </section>
 
+  <div id="product-loading" class="skeleton detail-skeleton" role="status" aria-label="Loading product"></div>
   <div id="product-page" hidden>
     <section class="detail-hero" data-reveal="up">
       <div class="detail-identity">
@@ -64,7 +66,7 @@
     </section>
 
     <section id="product-gallery-section" class="detail-section detail-gallery-section" hidden data-reveal="up">
-      <div class="detail-section-heading"><div><div class="eyebrow">SCREENSHOTS & PREVIEWS</div><h2>Take a closer look<span>.</span></h2></div><p>Swipe to explore</p></div>
+      <div class="detail-section-heading"><div><div class="eyebrow">SCREENSHOTS & PREVIEWS</div><h2>Take a closer look<span>.</span></h2></div><div class="gallery-nav" hidden><button type="button" id="gallery-prev" aria-label="Previous screenshot">←</button><button type="button" id="gallery-next" aria-label="Next screenshot">→</button></div></div>
       <div id="product-gallery" class="detail-gallery" aria-label="Product screenshots"></div>
     </section>
 

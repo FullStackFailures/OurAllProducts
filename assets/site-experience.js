@@ -21,7 +21,7 @@
           entry.target.classList.add("is-visible");
           observer.unobserve(entry.target);
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -42px 0px" });
+      }, { threshold: 0 });
     }
 
     elements.forEach((element) => {
@@ -31,7 +31,28 @@
     });
   }
 
-  window.siteExperience = { observe: observeReveals };
+  let toastTimer;
+  function toast(message) {
+    const node = document.getElementById("toast");
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => node.classList.remove("on"), 2300);
+  }
+  document.getElementById("share")?.addEventListener("click", async () => {
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url: location.href });
+      else { await navigator.clipboard.writeText(location.href); toast("Link copied"); }
+    } catch (error) {
+      if (error.name !== "AbortError") toast("Couldn't share. Copy the address instead.");
+    }
+  });
+  const revealAll = () => document.querySelectorAll(revealSelector).forEach((el) => el.classList.add("is-visible"));
+  window.addEventListener("beforeprint", revealAll);
+  document.addEventListener("focusin", (e) => e.target.closest?.(revealSelector)?.classList.add("is-visible"));
+
+  window.siteExperience = { observe: observeReveals, toast };
 
   if (!reduceMotion) document.documentElement.classList.add("motion-ready");
   observeReveals();

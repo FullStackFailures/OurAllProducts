@@ -1,0 +1,33 @@
+/* Redesign layer: loads last. Same primary colours. */
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+.floating-tag{display:none}
+.home-page .products-grid .product-card{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:14px;row-gap:10px;min-height:0;padding:20px}
+.home-page .product-card .card-head{display:contents}
+.home-page .product-card .product-icon{grid-area:1/1/3/2;width:52px;height:52px;margin:0;align-self:center}
+.home-page .product-card .product-icon img{width:100%;height:100%;object-fit:contain}
+.home-page .product-card h3{grid-area:1/2;margin:0;align-self:end}
+.home-page .product-card .badge{grid-area:2/2;justify-self:start;align-self:start;margin:0}
+.home-page .product-card>p{grid-area:3/1/4/3;margin:4px 0 0}
+.home-page .product-card .meta{grid-area:4/1/5/3;margin:0}
+.home-page .product-card .card-bottom{grid-area:5/1/6/3;margin:4px 0 0}
+.product-card:active{transform:scale(.99)}
+.chip,.share{min-height:44px}
+.skeleton{min-height:220px;border-radius:18px;background:linear-gradient(100deg,var(--surface) 35%,var(--surface2) 50%,var(--surface) 65%) 0 0/300% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{to{background-position:-150% 0}}
+.detail-skeleton{min-height:420px}
+.catalogue-error{grid-column:1/-1;text-align:center;padding:40px 16px}
+.gallery-nav{display:flex;gap:8px}
+.gallery-nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+.gallery-nav button:disabled{opacity:.35;cursor:default}
+.detail-screenshot-link img{object-fit:contain}
+footer{color:var(--muted)}
+@media(max-width:650px){
+.home-page .hero-art{display:none}
+.hero-scroll-cue{display:none}
+.detail-screenshot{flex-basis:86vw!important}
+.detail-screenshot-link{height:auto!important}
+.detail-screenshot img{height:auto!important;max-height:65vh}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:650px){.home-page .products-grid{grid-auto-rows:auto}}
