@@ -31,6 +31,7 @@ if(!product){
 }
 
 $("product-page").hidden=false;
+if (window.siteExperience?.observe) window.siteExperience.observe($("product-page"));
 document.title=(product.title||"Product")+" — "+(site.name||"The Fullstack Failures");
 const description=product.description||"A project by The Fullstack Failures.";
 const metaDescription=document.querySelector('meta[name="description"]');
