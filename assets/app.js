@@ -48,7 +48,7 @@
     icon.className = "product-icon";
 
     const iconPath = typeof product.icon === "string" ? product.icon.trim() : "";
-    if (iconPath && /^(https?:|assets\\/|\\.\\/)/.test(iconPath)) {
+    if (iconPath && (iconPath.startsWith("https://") || iconPath.startsWith("http://") || iconPath.startsWith("assets/") || iconPath.startsWith("./"))) {
       const image = document.createElement("img");
       image.src = iconPath;
       image.alt = "";
