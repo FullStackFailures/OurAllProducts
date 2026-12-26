@@ -62,8 +62,8 @@
       const rect = heroArt.getBoundingClientRect();
       const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
       const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      heroArt.style.setProperty("--pointer-x", String(Math.max(-1, Math.min(1, x))));
-      heroArt.style.setProperty("--pointer-y", String(Math.max(-1, Math.min(1, y))));
+      heroArt.style.setProperty("--pointer-x", (Math.max(-1, Math.min(1, x)) * 2).toFixed(2) + "deg");
+      heroArt.style.setProperty("--pointer-y", (Math.max(-1, Math.min(1, y)) * 2).toFixed(2) + "deg");
     }, { passive: true });
     heroArt.addEventListener("pointerleave", () => {
       heroArt.style.setProperty("--pointer-x", "0");
