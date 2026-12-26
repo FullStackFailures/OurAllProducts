@@ -33,8 +33,7 @@ try{
   return;
 }
 
-const footerCopy=$("footer").querySelector("#footer");
-if(footerCopy)footerCopy.textContent=site.footer||"";
+$("footer").textContent=site.footer||"";
 const products=Array.isArray(data.products)?data.products:[];
 const types=data.types||{};
 const product=products.find(item=>(item.id||slugify(item.title))===requestedId);
@@ -217,6 +216,5 @@ prev.addEventListener("click",()=>step(-1));
 next.addEventListener("click",()=>step(1));
 gallery.addEventListener("scroll",syncGallery,{passive:true});
 gallery.addEventListener("load",syncGallery,true);
-if(typeof ResizeObserver==="function")new ResizeObserver(syncGallery).observe(gallery);
-else window.addEventListener("resize",syncGallery);
+new ResizeObserver(syncGallery).observe(gallery);
 })();
