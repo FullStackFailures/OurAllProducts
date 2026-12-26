@@ -43,19 +43,30 @@
   const qrFallback = $("#vp-qr-fallback");
   const qrUri = buildUpiUri(undefined, "A little snack fuel for The Fullstack Failures. Thank you!");
 
-  function showQrFallback() {
-    if (qrContainer) qrContainer.hidden = true;
-    if (qrFallback) qrFallback.hidden = false;
+  function showQrFallback(message) {
+    if (qrContainer) {
+      qrContainer.hidden = true;
+      qrContainer.replaceChildren();
+    }
+    if (qrFallback) {
+      qrFallback.textContent = message || "QR is temporarily unavailable. Copy the UPI ID instead.";
+      qrFallback.hidden = false;
+    }
   }
 
   function renderQr() {
-    if (!qrContainer) return;
+    if (!qrContainer) return false;
+
     if (typeof window.QRCode !== "function") {
-      showQrFallback();
-      return;
+      showQrFallback("QR could not load. Copy the UPI ID below to pay directly.");
+      return false;
     }
+
     try {
       qrContainer.replaceChildren();
+      qrContainer.hidden = false;
+      if (qrFallback) qrFallback.hidden = true;
+
       new window.QRCode(qrContainer, {
         text: qrUri,
         width: 220,
@@ -64,17 +75,47 @@
         colorLight: "#ffffff",
         correctLevel: window.QRCode.CorrectLevel.M
       });
+
+      // QRCodeJS paints this canvas immediately, then creates an image from it
+      // asynchronously. Keep the canvas as the durable display surface.
+      const canvas = qrContainer.querySelector("canvas");
+      const table = qrContainer.querySelector("table");
+
+      if (!canvas && !table) throw new Error("QR surface was not created");
+
+      if (canvas) {
+        canvas.setAttribute("aria-hidden", "true");
+        canvas.style.display = "block";
+      }
+
+      qrContainer.dataset.state = "ready";
+      return true;
     } catch (error) {
-      showQrFallback();
+      qrContainer.dataset.state = "error";
+      showQrFallback("QR could not be generated. Copy the UPI ID below to pay directly.");
+      return false;
     }
   }
 
-  // QRCodeJS is deferred in the HTML and normally available by DOMContentLoaded.
+  // The script is deferred in the page. This guard also supports direct reuse
+  // if the script is ever moved into the document head.
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderQr, { once: true });
   } else {
     renderQr();
   }
+
+  // Rebuild only when a browser restores the page without its generated canvas.
+  // This covers mobile tab suspension / back-forward cache restoration without
+  // polling or repeatedly regenerating an already-visible QR.
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) window.requestAnimationFrame(renderQr);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden || !qrContainer) return;
+    if (!qrContainer.querySelector("canvas, table")) renderQr();
+  });
 
   const toast = (message) => {
     const node = $("#vp-toast");
