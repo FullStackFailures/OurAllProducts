@@ -327,3 +327,181 @@
     transition: none;
   }
 }
+
+
+/* Homepage mobile header: keep the full brand lockup and use a compact
+   vada pav illustration as the mobile-only support shortcut. */
+@media (max-width: 650px) {
+  body:not(.vadapav-page) .topbar {
+    gap: 9px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+    overflow: visible;
+  }
+
+  body:not(.vadapav-page) .topbar .brand img {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    display: block;
+    font-size: 12px;
+    letter-spacing: .07em;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-cta {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    margin-left: 0;
+    padding: 0;
+    gap: 0;
+    border-radius: 12px;
+    font-size: 0;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-icon {
+    display: block;
+    width: 27px;
+    height: 27px;
+    max-width: none;
+    stroke: none;
+  }
+
+  body:not(.vadapav-page) .topbar .share {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  body:not(.vadapav-page) .topbar {
+    padding-inline: 14px;
+    gap: 7px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand {
+    gap: 7px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand img {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 11px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    font-size: 6.5px;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-cta,
+  body:not(.vadapav-page) .topbar .share {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-icon {
+    width: 25px;
+    height: 25px;
+  }
+}
+
+@media (max-width: 350px) {
+  body:not(.vadapav-page) .topbar {
+    padding-inline: 11px;
+    gap: 6px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand {
+    gap: 6px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 10px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    font-size: 6px;
+    letter-spacing: .08em;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-cta,
+  body:not(.vadapav-page) .topbar .share {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-icon {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+body:not(.vadapav-page) .mobile-vadapav-cta:focus-visible {
+  outline: 3px solid #ffaaaa;
+  outline-offset: 3px;
+}
+
+
+/* Match the original homepage brand typography at every mobile width. */
+@media (max-width: 420px) {
+  body:not(.vadapav-page) .topbar .brand img {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 12px;
+    letter-spacing: .07em;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 360px) {
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 11px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    font-size: 6.5px;
+    letter-spacing: .12em;
+  }
+}
