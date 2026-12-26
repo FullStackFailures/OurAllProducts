@@ -950,3 +950,25 @@
     transition: none !important;
   }
 }
+
+
+.vp-sticker svg {
+  width: 34px;
+  height: 34px;
+  display: block;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,.22));
+}
+
+.vp-thanks-emoji {
+  display: grid;
+  place-items: center;
+}
+
+.vp-thanks-emoji svg {
+  width: 36px;
+  height: 36px;
+  fill: #ff777b;
+  stroke: #ffb4a9;
+  stroke-width: .8;
+  filter: drop-shadow(0 6px 12px rgba(255,70,75,.24));
+}
