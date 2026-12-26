@@ -42,7 +42,7 @@
   height: 100%;
   transform: scaleX(0);
   transform-origin: left center;
-  background: linear-gradient(90deg, #ff4b50, #FF5555, #FF2D2D);
+  background: linear-gradient(90deg, #FF2D2D, #FF5555, #FF2D2D);
   box-shadow: 0 0 14px rgba(255,45,45,.45);
   will-change: transform;
 }
@@ -177,10 +177,10 @@
 .vp-treat:hover,
 .vp-treat:focus-visible {
   transform: translate3d(0,-3px,0);
-  border-color: rgba(255,105,96,.38);
+  border-color: rgba(255,45,45,.38);
   background:
     linear-gradient(115deg, rgba(255,255,255,.06), transparent 55%),
-    rgba(255,64,66,.055);
+    rgba(255,45,45,.055);
   box-shadow: 0 13px 30px rgba(0,0,0,.20), 0 0 24px rgba(255,45,45,.055);
 }
 
@@ -246,7 +246,7 @@
 .vp-treat:hover .vp-treat-art {
   transform: rotate(-6deg) scale(1.08);
   border-color: rgba(255,45,45,.44);
-  background: rgba(245,185,105,.17);
+  background: rgba(255,45,45,.17);
 }
 
 .vp-treat-copy {
@@ -411,7 +411,7 @@
   justify-content: center;
   gap: 5px;
   padding: 5px 8px;
-  border: 1px solid rgba(192,48,52,.52);
+  border: 1px solid rgba(255,45,45,.52);
   border-radius: 4px;
   color: #FF2D2D;
   font-size: 8px;
@@ -606,7 +606,7 @@
 }
 
 .vp-upi-copy-row strong {
-  color: #f5e9dc;
+  color: #f4f5f7;
   font-variant-numeric: tabular-nums;
   letter-spacing: .01em;
 }
@@ -665,7 +665,7 @@
 }
 
 .vp-use-item strong {
-  color: #f3ede4;
+  color: #f4f5f7;
 }
 
 .vp-use-item small {
