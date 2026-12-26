@@ -1792,3 +1792,55 @@ footer a:not(.footer-brand) {
     transform: none !important;
   }
 }
+
+
+/* Final brand sizing guard: full tagline remains visible on mobile. */
+@media (max-width: 420px) {
+  .brand b {
+    font-size: 12px;
+    letter-spacing: .07em;
+  }
+
+  .brand small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand b {
+    font-size: 11px;
+  }
+
+  .brand small {
+    font-size: 6.5px;
+    letter-spacing: .105em;
+  }
+}
+
+.studio-window {
+  transform: rotateY(calc(-8deg + var(--pointer-x, 0deg))) rotateX(calc(3deg - var(--pointer-y, 0deg))) rotateZ(-2deg);
+}
+
+.vp-qr-security {
+  margin: 13px 3px 0;
+  color: #8e99aa;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.vp-payment-hint strong {
+  color: #e8edf5;
+}
+
+@media (max-width: 650px) {
+  .vp-qr-security {
+    font-size: 8px;
+    letter-spacing: .055em;
+  }
+}
