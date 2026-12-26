@@ -1287,3 +1287,8 @@
     font-size: 7px;
   }
 }
+@media (max-width: 650px) {
+  .vadapav-page .vp-upi-copy-row #vp-copy-upi {
+    width: 100%;
+  }
+}
