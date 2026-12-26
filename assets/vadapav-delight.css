@@ -1086,3 +1086,209 @@
 .vp-qr-security {
   color: #8e98a9;
 }
+
+/* Screenshot-driven refinements: mobile card flow, centered QR, iOS-safe icons. */
+.vadapav-page .vp-hero-aside {
+  display: flex;
+  flex-direction: column;
+}
+
+.vadapav-page .vp-hero-aside .vp-aside-points {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.vadapav-page .vp-hero-aside .vp-aside-points > div {
+  min-width: 0;
+  min-height: 18px;
+  line-height: 1.4;
+}
+
+.vadapav-page .vp-hero-aside .vp-aside-stamp {
+  position: static !important;
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 15px 0 0 auto;
+  padding: 7px 10px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: none !important;
+}
+
+/* Give the QR equal top and bottom breathing room so it sits on the true centre. */
+.vadapav-page .vp-qr-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  align-content: center;
+  min-height: 0;
+  height: auto;
+  padding: 30px 12px;
+}
+
+.vadapav-page .vp-qr {
+  display: grid;
+  place-items: center;
+  width: min(238px, 100%);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  padding: 8px;
+  overflow: hidden;
+  justify-self: center;
+  align-self: center;
+}
+
+.vadapav-page #vp-qr canvas {
+  display: block !important;
+  width: min(220px, 100%) !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.vadapav-page #vp-qr img {
+  display: none !important;
+}
+
+/* SVG strokes render consistently in Safari/iOS; do not rely on a text glyph. */
+.vadapav-page .topbar .share.vp-back-link {
+  display: inline-grid;
+  flex: 0 0 44px;
+  place-items: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  line-height: 0;
+  color: #f4f5f7;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vadapav-page .topbar .vp-back-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+/* Make the copy action visually obvious while preserving its existing handler. */
+.vadapav-page .vp-upi-copy-row #vp-copy-upi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 17px;
+  border: 1px solid #FF5555;
+  border-radius: 11px;
+  color: #fff;
+  background: linear-gradient(135deg, #FF2D2D, #cf202f);
+  box-shadow: 0 7px 18px rgba(255,45,45,.2);
+  font-weight: 850;
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
+}
+
+.vadapav-page .vp-upi-copy-row #vp-copy-upi .vp-copy-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vadapav-page .vp-upi-copy-row #vp-copy-upi:focus-visible,
+.vadapav-page .topbar .share.vp-back-link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .vadapav-page .topbar .share.vp-back-link:hover {
+    border-color: var(--accent);
+    color: #fff;
+    background: var(--surface2);
+  }
+
+  .vadapav-page .vp-upi-copy-row #vp-copy-upi:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+  }
+}
+
+.vadapav-page .vp-upi-copy-row #vp-copy-upi:active {
+  filter: brightness(.94);
+  transform: translateY(1px) scale(.99);
+}
+
+@media (max-width: 650px) {
+  .vadapav-page .vp-hero-aside {
+    min-height: 0;
+  }
+
+  .vadapav-page .vp-hero-aside .vp-aside-points {
+    gap: 9px;
+  }
+
+  .vadapav-page .vp-hero-aside .vp-aside-stamp {
+    margin-top: 14px;
+  }
+
+  .vadapav-page .vp-qr-wrap {
+    padding: 30px 12px;
+  }
+
+  .vadapav-page .vp-qr {
+    width: min(238px, 100%);
+  }
+
+  .vadapav-page #vp-qr canvas {
+    width: min(220px, 100%) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .vadapav-page .vp-qr-card {
+    padding-inline: 16px;
+  }
+
+  .vadapav-page .vp-qr-wrap {
+    padding-inline: 8px;
+  }
+
+  .vadapav-page .vp-aside-stamp {
+    font-size: 7px;
+  }
+}
+@media (max-width: 650px) {
+  .vadapav-page .vp-upi-copy-row #vp-copy-upi {
+    width: 100%;
+  }
+}
