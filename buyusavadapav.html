@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/vadapav.css">
+<link rel="stylesheet" href="assets/refinements.css">
 </head>
 <body class="vadapav-page">
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -44,8 +45,58 @@
     </div>
     <aside class="vp-hero-aside" aria-label="Snack fund details">
       <div class="vp-aside-index"><span>THE COMMUNITY BUILD FUND</span><b>01 <i>/ 03</i></b></div>
-      <div class="vp-aside-amount">₹20<span>+</span></div>
-      <p>Small support. More room to build.</p>
+      <div class="vp-aside-main">
+        <div class="vp-aside-copy">
+          <div class="vp-aside-amount">₹20<span>+</span></div>
+          <p>Small support. More room to build.</p>
+        </div>
+        <svg class="vp-snack-illustration" viewBox="0 0 280 170" role="img" aria-label="A vada pav and a hot cup of chai">
+          <defs>
+            <linearGradient id="vp-bun" x1="0" y1="0" x2="0.9" y2="1">
+              <stop offset="0" stop-color="#ffd47d"/>
+              <stop offset="1" stop-color="#c76b2f"/>
+            </linearGradient>
+            <linearGradient id="vp-fritter" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffcf65"/>
+              <stop offset="1" stop-color="#d97724"/>
+            </linearGradient>
+            <linearGradient id="vp-chai" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b96b35"/>
+              <stop offset="1" stop-color="#71371f"/>
+            </linearGradient>
+            <linearGradient id="vp-cup" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff4df"/>
+              <stop offset="1" stop-color="#d8c4a5"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="126" cy="145" rx="105" ry="13" fill="#080b12" opacity=".3"/>
+          <g class="vp-snack-vada">
+            <ellipse cx="100" cy="126" rx="82" ry="13" fill="#e6d8bc"/>
+            <path d="M33 104c6-23 29-39 64-39 36 0 61 16 68 39-2 10-14 17-28 17H61c-15 0-26-7-28-17Z" fill="url(#vp-bun)" stroke="#a95a2c" stroke-width="2"/>
+            <path d="M42 101c11-13 31-19 55-19 25 0 47 7 59 19-8 4-15 6-25 6H66c-9 0-17-2-24-6Z" fill="url(#vp-fritter)"/>
+            <path d="M49 106c12-5 20-5 32-2 14 4 21 4 34 0 12-4 21-3 34 2" fill="none" stroke="#b94d31" stroke-width="5" stroke-linecap="round"/>
+            <path d="M37 112c12 10 29 12 63 12 31 0 52-4 63-13-3 15-18 23-63 23-42 0-57-7-63-22Z" fill="#d98a45" stroke="#a95a2c" stroke-width="1.5"/>
+            <g fill="#fff0c2" opacity=".9">
+              <ellipse cx="66" cy="77" rx="3" ry="1.6" transform="rotate(-24 66 77)"/>
+              <ellipse cx="91" cy="70" rx="3" ry="1.5" transform="rotate(17 91 70)"/>
+              <ellipse cx="117" cy="74" rx="3" ry="1.5" transform="rotate(-8 117 74)"/>
+              <ellipse cx="137" cy="84" rx="2.6" ry="1.4" transform="rotate(28 137 84)"/>
+            </g>
+            <path d="M26 99c-3 9-2 18 5 24" fill="none" stroke="#ffe3a8" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+          </g>
+          <g class="vp-snack-chai">
+            <path d="M193 84h59l-6 48c-2 10-10 15-23 15h-5c-13 0-21-5-23-15l-2-48Z" fill="url(#vp-cup)" stroke="#b99e7b" stroke-width="2"/>
+            <path d="M250 94h10c12 0 14 22 1 27l-14 4" fill="none" stroke="#e5d4b9" stroke-width="8" stroke-linecap="round"/>
+            <path d="M198 91h50l-4 34c-2 9-8 13-19 13h-4c-11 0-17-4-19-13l-4-34Z" fill="url(#vp-chai)"/>
+            <path d="M199 91c13 5 35 5 49 0" fill="none" stroke="#f5c58c" stroke-width="3" opacity=".9"/>
+            <path d="M203 104c9 3 28 3 39 0" fill="none" stroke="#d98a54" stroke-width="2" opacity=".7"/>
+          </g>
+          <path class="vp-snack-steam" d="M211 75c-9-11 8-14 0-26"/>
+          <path class="vp-snack-steam vp-snack-steam-two" d="M230 72c-8-10 8-14 2-25"/>
+          <path class="vp-snack-spark" d="m174 43 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#ff7777"/>
+          <circle class="vp-snack-spark" cx="27" cy="59" r="3" fill="#ffd47d"/>
+        </svg>
+      </div>
       <div class="vp-aside-rule"></div>
       <div class="vp-aside-points">
         <div><b>01</b><span>One-time contribution</span></div>
@@ -106,7 +157,7 @@
         <p>Open any UPI app on your phone and scan this code. Choose the amount in your app.</p>
         <div class="vp-qr-wrap">
           <div id="vp-qr" class="vp-qr" role="img" aria-label="UPI payment QR code"></div>
-          <p id="vp-qr-fallback" class="vp-qr-fallback" hidden>QR could not be generated. Copy the UPI ID instead.</p>
+          <p id="vp-qr-fallback" class="vp-qr-fallback" role="status" aria-live="polite" hidden>QR is temporarily unavailable. Copy the UPI ID instead.</p>
         </div>
         <div class="vp-qr-footer">
           <span>PAY USING ANY UPI APP</span>
@@ -128,7 +179,6 @@
       </div>
       <p class="vp-disclaimer">We don't publish a fixed percentage split. Support is used where it helps keep the projects moving.</p>
     </section>
-
   </section>
 
   <section class="vp-thanks">

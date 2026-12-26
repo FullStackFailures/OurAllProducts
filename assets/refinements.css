@@ -1,0 +1,329 @@
+/* Shared responsive and contribution-page refinements. */
+@media (max-width: 650px) {
+  body:not(.vadapav-page) .topbar {
+    gap: 8px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  body:not(.vadapav-page) .topbar .brand img {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b,
+  body:not(.vadapav-page) .topbar .brand small {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-cta {
+    flex: 0 0 auto;
+    margin-left: 0;
+    min-height: 37px;
+    padding-inline: 10px;
+    font-size: 10px;
+  }
+
+  body:not(.vadapav-page) .topbar .share {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+@media (max-width: 420px) {
+  body:not(.vadapav-page) .topbar {
+    padding-inline: 14px;
+    gap: 7px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand img {
+    flex-basis: 31px;
+    width: 31px;
+    height: 31px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 10.5px;
+    letter-spacing: .045em;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    display: none;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-cta {
+    min-height: 35px;
+    padding-inline: 9px;
+    font-size: 9.5px;
+  }
+
+  body:not(.vadapav-page) .topbar .share {
+    flex-basis: 35px;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  body:not(.vadapav-page) .topbar {
+    padding-inline: 11px;
+    gap: 6px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand {
+    gap: 6px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 9.5px;
+  }
+
+  body:not(.vadapav-page) .topbar .mobile-vadapav-cta {
+    padding-inline: 7px;
+    font-size: 9px;
+  }
+}
+
+/* A small, illustrated vada pav + chai moment in the build-fund card. */
+.vp-aside-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  min-width: 0;
+}
+
+.vp-aside-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vp-aside-amount {
+  margin: 0 0 3px;
+  font-size: clamp(70px, 8.8vw, 104px);
+  line-height: .9;
+}
+
+.vp-aside-copy > p {
+  max-width: 210px;
+  margin: 7px 0 0;
+  color: #b2bac8;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.vp-snack-illustration {
+  display: block;
+  flex: 0 0 42%;
+  width: 42%;
+  max-width: 184px;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 12px 12px #0005);
+}
+
+.vp-snack-vada {
+  transform-box: fill-box;
+  transform-origin: 50% 75%;
+  animation: vp-vada-bob 4.2s ease-in-out infinite;
+}
+
+.vp-snack-chai {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: vp-chai-bob 4.2s ease-in-out infinite;
+}
+
+.vp-snack-steam {
+  fill: none;
+  stroke: #f5d6a4;
+  stroke-linecap: round;
+  stroke-width: 3;
+  opacity: .82;
+  animation: vp-steam-drift 2.8s ease-in-out infinite;
+}
+
+.vp-snack-steam-two {
+  animation-delay: .55s;
+}
+
+.vp-snack-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vp-sparkle 2.6s ease-in-out infinite;
+}
+
+.vp-aside-rule {
+  margin: 18px 0 14px;
+}
+
+@keyframes vp-vada-bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-5px) rotate(1deg); }
+}
+
+@keyframes vp-chai-bob {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-3px) rotate(-1deg); }
+}
+
+@keyframes vp-steam-drift {
+  0%, 100% { opacity: .15; transform: translateY(3px); }
+  50% { opacity: .9; transform: translateY(-5px); }
+}
+
+@keyframes vp-sparkle {
+  0%, 100% { opacity: .35; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Better tap feedback and a clearer keyboard focus on contribution tiers. */
+.vp-treat {
+  border-radius: 12px;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.vp-treat:hover {
+  transform: translateX(3px);
+  background: #ffffff0a;
+}
+
+.vp-treat:focus-visible,
+.vp-custom .button:focus-visible,
+.vp-upi-copy-row .button:focus-visible {
+  outline: 3px solid #ff7777;
+  outline-offset: 3px;
+}
+
+.vp-pay-label {
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+/* Keep the generated QR on its synchronously-painted canvas.
+   QRCodeJS also creates an image asynchronously; hiding that image avoids
+   depending on its delayed conversion and keeps the canvas available. */
+.vp-qr-wrap {
+  min-height: 0;
+  padding: 13px;
+}
+
+#vp-qr {
+  width: min(220px, 100%);
+  max-width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  min-width: 0;
+}
+
+#vp-qr canvas {
+  display: block !important;
+  width: min(220px, 100%) !important;
+  height: auto !important;
+  max-width: 100% !important;
+  aspect-ratio: 1;
+}
+
+#vp-qr img {
+  display: none !important;
+}
+
+#vp-qr table {
+  display: table;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.vp-qr-fallback {
+  max-width: 250px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.vp-qr-caption {
+  max-width: 330px;
+  margin-inline: auto;
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .vp-aside-main {
+    gap: 7px;
+    margin-top: 15px;
+  }
+
+  .vp-aside-amount {
+    font-size: clamp(67px, 19vw, 78px);
+  }
+
+  .vp-aside-copy > p {
+    font-size: 11px;
+  }
+
+  .vp-snack-illustration {
+    flex-basis: 40%;
+    width: 40%;
+    max-width: 148px;
+  }
+
+  .vp-aside-rule {
+    margin: 16px 0 13px;
+  }
+
+  .vp-aside-points {
+    gap: 8px;
+  }
+
+  .vp-aside-points > div {
+    font-size: 11px;
+  }
+
+  .vp-qr-wrap {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 370px) {
+  .vp-aside-main {
+    gap: 5px;
+  }
+
+  .vp-aside-amount {
+    font-size: 65px;
+  }
+
+  .vp-snack-illustration {
+    flex-basis: 38%;
+    width: 38%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-snack-vada,
+  .vp-snack-chai,
+  .vp-snack-steam,
+  .vp-snack-spark {
+    animation: none !important;
+  }
+
+  .vp-treat {
+    transition: none;
+  }
+}
