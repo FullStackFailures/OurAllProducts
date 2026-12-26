@@ -66,8 +66,8 @@
       heroArt.style.setProperty("--pointer-y", (Math.max(-1, Math.min(1, y)) * 2).toFixed(2) + "deg");
     }, { passive: true });
     heroArt.addEventListener("pointerleave", () => {
-      heroArt.style.setProperty("--pointer-x", "0");
-      heroArt.style.setProperty("--pointer-y", "0");
+      heroArt.style.setProperty("--pointer-x", "0deg");
+      heroArt.style.setProperty("--pointer-y", "0deg");
     }, { passive: true });
   }
 })();
