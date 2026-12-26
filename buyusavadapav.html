@@ -122,19 +122,19 @@
       </div>
 
       <div class="vp-treat-list">
-        <a class="vp-treat" data-reveal="up" data-preset="20" href="#" aria-label="Pay 20 rupees for one vada pav">
+        <a class="vp-treat" data-reveal="up" data-preset="20" aria-haspopup="dialog" href="#" aria-label="Pay 20 rupees for one vada pav">
           <span class="vp-treat-number" aria-hidden="true">01</span><span class="vp-treat-price">₹20</span>
           <span class="vp-treat-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 21c1-8 7-13 15-13s14 5 15 13H5Z" fill="#D69A5B" stroke="#89502D" stroke-width="1.8"/><path d="M7 21c6-3 20-3 26 0l-2 6c-6 4-16 4-22 0l-2-6Z" fill="#A95F32" stroke="#89502D" stroke-width="1.5"/><path d="M10 23c4-2 6 1 10 0s6-2 10 0" fill="none" stroke="#FF5555" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="1" fill="#f4f5f7"/><circle cx="20" cy="11" r="1" fill="#f4f5f7"/><circle cx="27" cy="14" r="1" fill="#f4f5f7"/></svg></span>
           <span class="vp-treat-copy"><strong>1 vada pav</strong><small>One developer gets a snack break. The bug can wait five minutes.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="vp-treat" data-reveal="up" data-preset="40" href="#" aria-label="Pay 40 rupees for two vada pavs">
+        <a class="vp-treat" data-reveal="up" data-preset="40" aria-haspopup="dialog" href="#" aria-label="Pay 40 rupees for two vada pavs">
           <span class="vp-treat-number" aria-hidden="true">02</span><span class="vp-treat-price">₹40</span>
           <span class="vp-treat-art vp-treat-art-double" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 22c1-7 6-11 13-11s12 4 13 11H3Z" fill="#D69A5B" stroke="#89502D" stroke-width="1.6"/><path d="M4 22c5-3 17-3 24 0l-2 6c-5 4-16 4-20 0l-2-6Z" fill="#A95F32" stroke="#89502D" stroke-width="1.5"/><path d="M15 17c1-7 6-11 13-11s10 4 11 11H15Z" fill="#D69A5B" stroke="#89502D" stroke-width="1.6"/><path d="M16 17c5-3 16-3 22 0l-2 6c-5 4-13 4-18 0l-2-6Z" fill="#A95F32" stroke="#89502D" stroke-width="1.5"/><path d="M7 24c4-1 7 1 10 0m4-7c4-1 6 1 9 0" fill="none" stroke="#FF5555" stroke-width="1.7" stroke-linecap="round"/></svg></span>
           <span class="vp-treat-copy"><strong>2 vada pavs</strong><small>Both founders get fed. The backlog stays hungry.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="vp-treat" data-reveal="up" data-preset="60" href="#" aria-label="Pay 60 rupees for two vada pavs and two chai">
+        <a class="vp-treat" data-reveal="up" data-preset="60" aria-haspopup="dialog" href="#" aria-label="Pay 60 rupees for two vada pavs and two chai">
           <span class="vp-treat-number" aria-hidden="true">03</span><span class="vp-treat-price">₹60</span>
           <span class="vp-treat-art vp-treat-art-combo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M2 22c1-6 5-10 11-10s10 4 11 10H2Z" fill="#D69A5B" stroke="#89502D" stroke-width="1.4"/><path d="M3 22c4-2 12-2 20 0l-2 6c-4 3-12 3-16 0l-2-6Z" fill="#A95F32" stroke="#89502D" stroke-width="1.3"/><path d="M25 15h12l-2 16c-.4 3-7.6 3-8 0l-2-16Z" fill="#f4f5f7" stroke="#a5adbd" stroke-width="1.4"/><path d="M26 17h10l-1.5 11c-2 1.5-5 1.5-7 0L26 17Z" fill="#A85D34"/><path d="M37 18h1c3 0 3 7-1 7" fill="none" stroke="#a5adbd" stroke-width="2.2"/><path d="M29 13c-3-3 3-4 0-7" fill="none" stroke="#f4f5f7" stroke-width="1.4" stroke-linecap="round"/></svg></span>
           <span class="vp-treat-copy"><strong>2 vada pavs + 2 chai</strong><small>The full debugging break. Chai is part of the deal in spirit.</small></span>
@@ -147,7 +147,7 @@
           <strong>Feeling extra generous?</strong>
           <p>Adopt our entire snack backlog. We'll try not to spend it all on chai.</p>
         </div>
-        <a class="button button-primary" id="vp-custom-pay" href="#">Pay custom amount <span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" id="vp-custom-pay" href="#" aria-haspopup="dialog">Pay custom amount <span aria-hidden="true">↗</span></a>
       </div>
       <div class="vp-upi-copy-row">
         <div><small>UPI ID</small><strong id="vp-upi-id">patel2007.10@okicici</strong></div>
@@ -201,6 +201,65 @@
     <a class="button button-primary" href="index.html#products">Explore our products <span aria-hidden="true">↗</span></a>
   </section>
 </main>
+
+
+<div class="vp-payment-modal" id="vp-payment-modal" hidden aria-hidden="true">
+  <div class="vp-payment-modal-scrim" data-vp-modal-dismiss></div>
+  <section class="vp-payment-dialog" role="dialog" aria-modal="true" aria-labelledby="vp-payment-modal-title" aria-describedby="vp-payment-modal-description" tabindex="-1">
+    <div class="vp-payment-dialog-head">
+      <div class="vp-payment-dialog-heading">
+        <span class="vp-payment-dialog-kicker"><span aria-hidden="true"></span> UPI CHECKOUT · READY TO SCAN</span>
+        <h2 id="vp-payment-modal-title">Your snack is ready.</h2>
+        <p id="vp-payment-modal-description">Scan with any UPI app on your phone to complete your support.</p>
+      </div>
+      <button class="vp-payment-modal-close" id="vp-payment-modal-close" type="button" aria-label="Close payment window">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="vp-payment-modal-content">
+      <div class="vp-payment-modal-details">
+        <span class="vp-payment-modal-overline">YOUR PICK</span>
+        <strong class="vp-payment-modal-item" id="vp-modal-item">1 vada pav</strong>
+        <div class="vp-payment-modal-amount-row">
+          <span>Amount to pay</span>
+          <strong id="vp-modal-amount">₹20</strong>
+        </div>
+        <p class="vp-payment-modal-message" id="vp-modal-message">One vada pav closer to another late-night build. The amount is already filled in—just scan and confirm.</p>
+
+        <div class="vp-payment-modal-steps">
+          <div><span>01</span><p>Open Google Pay, PhonePe, Paytm or any UPI app on your phone.</p></div>
+          <div><span>02</span><p>Choose <b>Scan QR</b> and point your camera at the code.</p></div>
+          <div><span>03</span><p>Check the amount and pay <b>The Fullstack Failures</b>.</p></div>
+        </div>
+      </div>
+
+      <div class="vp-payment-modal-qr-panel">
+        <div class="vp-payment-modal-qr-label"><span>SCAN TO PAY</span><span>UPI · INDIA</span></div>
+        <div class="vp-payment-modal-qr-frame">
+          <div id="vp-modal-qr" class="vp-modal-qr" role="img" aria-label="UPI payment QR code for the selected snack"></div>
+          <p id="vp-modal-qr-fallback" class="vp-modal-qr-fallback" role="status" aria-live="polite" hidden>QR code unavailable. Copy the UPI ID below and pay from your UPI app.</p>
+        </div>
+        <p class="vp-payment-modal-qr-hint">Keep this window open while you scan with your phone.</p>
+      </div>
+    </div>
+
+    <div class="vp-payment-modal-footer">
+      <div class="vp-payment-modal-payee">
+        <span>PAYING DIRECTLY TO</span>
+        <strong>The Fullstack Failures</strong>
+        <small id="vp-modal-upi-id">patel2007.10@okicici</small>
+      </div>
+      <div class="vp-payment-modal-actions">
+        <button class="vp-modal-copy" id="vp-modal-copy-upi" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+          Copy UPI ID
+        </button>
+        <button class="vp-modal-done" id="vp-payment-modal-done" type="button">Done</button>
+      </div>
+    </div>
+  </section>
+</div>
 
 <footer class="vp-footer">
   <a class="footer-brand" href="index.html"><img src="assets/logo.png" alt="" width="28" height="28"> The Fullstack Failures</a>
