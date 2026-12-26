@@ -1849,3 +1849,33 @@ footer a:not(.footer-brand) {
     letter-spacing: .055em;
   }
 }
+
+/* Homepage desktop alignment: remove the oversized hero spacer and use one
+   shared content grid for the wordmark, hero copy, workstation and share action. */
+@media (min-width: 801px) {
+  .home-page .topbar {
+    padding-inline: max(18px, calc((100vw - 1240px) / 2 + 28px));
+  }
+
+  .home-page .hero {
+    min-height: 0;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+    padding: clamp(42px, 5.2vh, 64px) 0 clamp(48px, 6vh, 72px);
+  }
+
+  .home-page .hero-art {
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(400px, 52vh, 480px);
+    margin: 0;
+    justify-items: center;
+    align-items: center;
+  }
+
+  .home-page .studio-window {
+    justify-self: center;
+    margin-inline: auto;
+    transform-origin: center center;
+  }
+}
