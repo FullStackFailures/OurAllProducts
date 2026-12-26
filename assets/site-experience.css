@@ -1854,7 +1854,7 @@ footer a:not(.footer-brand) {
    shared content grid for the wordmark, hero copy, workstation and share action. */
 @media (min-width: 801px) {
   .home-page .topbar {
-    padding-inline: max(18px, calc((100vw - 1240px) / 2 + 28px));
+    padding-inline: max(28px, calc((100vw - 1240px) / 2 + 28px));
   }
 
   .home-page .hero {
