@@ -905,6 +905,11 @@ footer a:not(.footer-brand) {
     var(--bg);
 }
 
+.vadapav-page .ambient-one,
+.vadapav-page .ambient-two {
+  background: var(--accent);
+}
+
 .vp-main {
   max-width: 1240px;
   padding-inline: 28px;
