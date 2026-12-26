@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/vadapav.css">
 <link rel="stylesheet" href="assets/refinements.css">
+<link rel="stylesheet" href="assets/site-experience.css">
 </head>
 <body class="vadapav-page">
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -33,17 +34,17 @@
 </header>
 
 <main class="vp-main">
-  <section class="vp-hero">
+  <section class="vp-hero" data-reveal="up">
     <div class="vp-hero-copy">
       <div class="eyebrow"><span class="pulse"></span> SUPPORT INDEPENDENT BUILDERS</div>
       <h1>Buy us a<br><span>vada pav.</span></h1>
-      <p>We build apps, websites and tools. Your support keeps the servers running, the experiments shipping, and the debugging snacks dangerously low.</p>
+      <p>We turn small ideas into real apps, websites and tools. A little snack support helps us keep experimenting, improving and shipping the next build.</p>
       <div class="vp-hero-actions">
         <a class="button button-primary" href="#pick-a-treat">Pick your treat <span aria-hidden="true">↓</span></a>
-        <span class="vp-side-note">No subscription. No guilt. Just snacks. 😋</span>
+        <span class="vp-side-note">One-time support. No subscription. Just snacks. 😋</span>
       </div>
     </div>
-    <aside class="vp-hero-aside" aria-label="Snack fund details">
+    <aside class="vp-hero-aside" aria-label="Snack fund details" data-reveal="scale">
       <div class="vp-aside-index"><span>THE COMMUNITY BUILD FUND</span><b>01 <i>/ 03</i></b></div>
       <div class="vp-aside-main">
         <div class="vp-aside-copy">
@@ -107,30 +108,30 @@
     </aside>
   </section>
 
-  <section class="vp-payment-grid" id="pick-a-treat">
+  <section class="vp-payment-grid" id="pick-a-treat" data-reveal="up">
     <section class="vp-panel vp-treat-panel" aria-labelledby="vp-treat-heading">
       <div class="vp-panel-heading">
         <div>
-          <span class="eyebrow">THE SNACK MENU</span>
+          <span class="eyebrow">THE COMMUNITY BUILD MENU</span>
           <h2 id="vp-treat-heading">Pick a treat<span>.</span></h2>
-          <p>Tap a tier to open your UPI app with the amount and a very important note pre-filled.</p>
+          <p>Choose a snack tier to open your UPI app with the amount and a little thank-you note already filled in.</p>
         </div>
         <span class="vp-sticker" aria-hidden="true">😋</span>
       </div>
 
       <div class="vp-treat-list">
         <a class="vp-treat" data-preset="20" href="#" aria-label="Pay 20 rupees for one vada pav">
-          <span class="vp-treat-price">₹20</span>
+          <span class="vp-treat-number" aria-hidden="true">01</span><span class="vp-treat-price">₹20</span>
           <span class="vp-treat-copy"><strong>1 vada pav</strong><small>Emergency fuel. One founder stops looking at production logs for 4 minutes.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
         <a class="vp-treat" data-preset="40" href="#" aria-label="Pay 40 rupees for two vada pavs">
-          <span class="vp-treat-price">₹40</span>
+          <span class="vp-treat-number" aria-hidden="true">02</span><span class="vp-treat-price">₹40</span>
           <span class="vp-treat-copy"><strong>2 vada pavs</strong><small>Both founders survive the sprint. The bugs remain unconvinced.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
         <a class="vp-treat" data-preset="60" href="#" aria-label="Pay 60 rupees for two vada pavs and two chai">
-          <span class="vp-treat-price">₹60</span>
+          <span class="vp-treat-number" aria-hidden="true">03</span><span class="vp-treat-price">₹60</span>
           <span class="vp-treat-copy"><strong>2 vada pavs + 2 chai</strong><small>Premium deployment fuel. May your builds pass on the first try.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
@@ -147,7 +148,7 @@
         <div><small>UPI ID</small><strong id="vp-upi-id">patel2007.10@okicici</strong></div>
         <button class="button button-quiet" type="button" id="vp-copy-upi"><span aria-hidden="true">▢</span> Copy UPI ID</button>
       </div>
-      <p class="vp-payment-hint">Your UPI app will show the recipient before you confirm. Please verify the payee and amount before paying.</p>
+      <p class="vp-payment-hint"><strong>Before you pay:</strong> Your UPI app will show the recipient and amount. Verify the payee is The Fullstack Failures before confirming.</p>
     </section>
 
     <aside class="vp-qr-panel" aria-label="Scan to pay with UPI">
@@ -160,15 +161,16 @@
           <p id="vp-qr-fallback" class="vp-qr-fallback" role="status" aria-live="polite" hidden>QR is temporarily unavailable. Copy the UPI ID instead.</p>
         </div>
         <div class="vp-qr-footer">
-          <span>PAY USING ANY UPI APP</span>
+          <span>SCAN WITH ANY UPI APP</span>
           <span class="vp-qr-check">✓</span>
         </div>
       </div>
       <p class="vp-qr-caption">One scan. One snack. A tiny boost to our build pipeline. 🤝</p>
+      <p class="vp-qr-security">UPI payment · One-time contribution · No account needed</p>
     </aside>
   </section>
 
-  <section class="vp-bottom-grid">
+  <section class="vp-bottom-grid" data-reveal="up">
     <section class="vp-panel vp-spend-panel">
       <span class="eyebrow">NO MAGIC. JUST PRACTICAL STUFF.</span>
       <h2>Where your support goes<span>.</span></h2>
@@ -181,7 +183,7 @@
     </section>
   </section>
 
-  <section class="vp-thanks">
+  <section class="vp-thanks" data-reveal="scale">
     <span class="vp-thanks-emoji">❤️</span>
     <div><span class="eyebrow">SMALL TREAT. BIG MOTIVATION.</span><h2>Thanks for keeping us building<span>.</span></h2><p>Even if you don't send a vada pav, exploring and sharing our projects helps more than you think.</p></div>
     <a class="button button-primary" href="index.html#products">Explore our products <span aria-hidden="true">↗</span></a>
@@ -198,5 +200,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="assets/vadapav.js" defer></script>
+<script src="assets/site-experience.js" defer></script>
 </body>
 </html>

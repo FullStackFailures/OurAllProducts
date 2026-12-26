@@ -83,6 +83,8 @@ This section explains how to maintain the catalogue and publish updates. It is d
 | **index.html** | Main catalogue page structure and metadata |\n| **buyusavadapav.html** | Standalone support page with UPI contribution options and QR code |
 | **product.html** | Shared product detail page template, selected using a product ID in the URL |
 | **assets/product.js** | Loads product details, metadata, CTA labels, highlights, and optional screenshot galleries |\n| **assets/vadapav.js** | Builds UPI payment links, renders the QR code, and handles UPI ID copying |\n| **assets/vadapav.css** | Responsive styling scoped to the support page |
+| **assets/site-experience.css** | Shared studio design system, responsive polish, and motion styling |
+| **assets/site-experience.js** | Lightweight scroll reveals, header state, and hero interaction |
 | **assets/style.css** | Layout, colors, responsive styling, and visual design |
 | **assets/app.js** | Loads JSON data and renders product cards, search, and filters |
 | **assets/logo.png** | Site logo |

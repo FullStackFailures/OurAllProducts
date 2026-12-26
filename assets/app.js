@@ -1,39 +1,216 @@
-(async()=>{
-"use strict";
-const $=id=>document.getElementById(id);
-const iconSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
-let site,data;
-try{[site,data]=await Promise.all(["data/site.json","data/products.json"].map(url=>fetch(url).then(r=>{if(!r.ok)throw Error(url);return r.json()})))}catch(e){$("products-grid").innerHTML='<p>Could not load products. Please check data/products.json.</p>';return}
-document.title=(site.name||"The Fullstack Failures")+" — Products";
-$("footer").textContent=site.footer||"";
-const products=data.products||[], types=data.types||{};
-let active="all",query="";
-const allTypes=[...new Set(products.map(p=>p.type||"other"))];
-const chips=$("chips");
-[["all","All"],...allTypes.map(k=>[k,(types[k]||{}).label||k])].forEach(([key,label])=>{
-const b=document.createElement("button");b.className="chip";b.type="button";b.role="tab";b.dataset.key=key;b.textContent=label;b.setAttribute("aria-selected",key==="all");
-b.addEventListener("click",()=>{active=key;render()});chips.append(b);
-});
-function productId(p){return p.id||(p.title||"product").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function card(p){
-const a=document.createElement("a");a.className="product-card";a.href="product.html?id="+encodeURIComponent(productId(p));a.setAttribute("aria-label","View details for "+(p.title||"product"));
-const head=document.createElement("div");head.className="card-head";
-const logo=document.createElement("div");logo.className="product-icon";
-if(p.icon&&/^(https?:|assets\/|\.\/)/.test(p.icon)){const img=document.createElement("img");img.src=p.icon;img.alt="";img.loading="lazy";img.width=54;img.height=54;logo.append(img)}else logo.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
-head.append(logo);const badgeText=Object.prototype.hasOwnProperty.call(p,"badge")?(typeof p.badge==="string"?p.badge.trim():""):(p.new?"Just launched":"");if(badgeText){const badge=document.createElement("span");badge.className="badge";badge.textContent=badgeText;head.append(badge)}
-const title=document.createElement("h3");title.textContent=p.title||"Untitled";
-const desc=document.createElement("p");desc.textContent=p.description||"A project from The Fullstack Failures.";
-const meta=document.createElement("div");meta.className="meta";[p.price,p.version,p.size,(types[p.type]||{}).platform].filter(Boolean).forEach(s=>{const x=document.createElement("span");x.textContent=s;meta.append(x)});
-const bottom=document.createElement("div");bottom.className="card-bottom";const cat=document.createElement("span");cat.className="category";cat.textContent=(types[p.type]||{}).label||"More";const cta=document.createElement("span");cta.className="card-cta";const customButton=typeof p.button==="string"?p.button.trim():"";const buttonText=customButton||(types[p.type]||{}).action||"Open";cta.append(document.createTextNode(buttonText));cta.insertAdjacentHTML("beforeend",iconSvg);bottom.append(cat,cta);
-a.append(head,title,desc,meta,bottom);return a;
-}
-function render(){
-chips.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.key===active)));
-const shown=products.filter(p=>(active==="all"||p.type===active)&&(!query||[p.title,p.description,p.type,(p.tags||[]).join(" ")].join(" ").toLowerCase().includes(query)));
-$("products-grid").replaceChildren(...shown.map(card));$("empty").hidden=shown.length>0;
-}
-$("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
-$("clear").addEventListener("click",()=>{query="";active="all";$("q").value="";render()});render();
-const toast=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2300)};
-$("share").addEventListener("click",async()=>{try{if(navigator.share)await navigator.share({title:document.title,url:location.href});else{await navigator.clipboard.writeText(location.href);toast("Link copied to clipboard")}}catch(e){if(e.name!=="AbortError")toast("Copy the page URL to share")}})
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const iconSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  const grid = $("products-grid");
+  const chips = $("chips");
+  const searchInput = $("q");
+  const empty = $("empty");
+  const clearButton = $("clear");
+
+  if (!grid || !chips || !searchInput || !empty || !clearButton) return;
+
+  let site;
+  let data;
+  let activeType = "all";
+  let query = "";
+
+  const toast = (message) => {
+    const node = $("toast");
+    if (!node) return;
+    node.textContent = message;
+    node.classList.add("on");
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(() => node.classList.remove("on"), 2300);
+  };
+
+  function productId(product) {
+    return product.id || (product.title || "product")
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function createProductCard(product, index, types) {
+    const anchor = document.createElement("a");
+    anchor.className = "product-card";
+    anchor.href = "product.html?id=" + encodeURIComponent(productId(product));
+    anchor.setAttribute("aria-label", "View details for " + (product.title || "product"));
+    anchor.dataset.reveal = "up";
+    anchor.style.setProperty("--card-index", String(index % 10));
+
+    const header = document.createElement("div");
+    header.className = "card-head";
+
+    const icon = document.createElement("div");
+    icon.className = "product-icon";
+
+    const iconPath = typeof product.icon === "string" ? product.icon.trim() : "";
+    if (iconPath && (iconPath.startsWith("https://") || iconPath.startsWith("http://") || iconPath.startsWith("assets/") || iconPath.startsWith("./"))) {
+      const image = document.createElement("img");
+      image.src = iconPath;
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.width = 60;
+      image.height = 60;
+      icon.append(image);
+    } else {
+      icon.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg>';
+    }
+    header.append(icon);
+
+    const badgeText = Object.prototype.hasOwnProperty.call(product, "badge")
+      ? (typeof product.badge === "string" ? product.badge.trim() : "")
+      : (product.new ? "Just launched" : "");
+    if (badgeText) {
+      const badge = document.createElement("span");
+      badge.className = "badge";
+      badge.textContent = badgeText;
+      header.append(badge);
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = product.title || "Untitled";
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "A project from The Fullstack Failures.";
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const type = types[product.type] || {};
+    [product.price, product.version, product.size, type.platform]
+      .filter((value) => typeof value === "string" && value.trim())
+      .forEach((value) => {
+        const item = document.createElement("span");
+        item.textContent = value;
+        meta.append(item);
+      });
+
+    const bottom = document.createElement("div");
+    bottom.className = "card-bottom";
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = type.label || "More";
+
+    const cta = document.createElement("span");
+    cta.className = "card-cta";
+    const customButton = typeof product.button === "string" ? product.button.trim() : "";
+    cta.append(document.createTextNode(customButton || type.action || "Open"));
+    cta.insertAdjacentHTML("beforeend", iconSvg);
+
+    bottom.append(category, cta);
+    anchor.append(header, title, description, meta, bottom);
+    return anchor;
+  }
+
+  function render() {
+    chips.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-selected", String(button.dataset.key === activeType));
+    });
+
+    const products = Array.isArray(data.products) ? data.products : [];
+    const types = data.types || {};
+    const shown = products.filter((product) => {
+      const matchesType = activeType === "all" || product.type === activeType;
+      const searchable = [
+        product.title,
+        product.description,
+        product.type,
+        (product.tags || []).join(" ")
+      ].join(" ").toLowerCase();
+      return matchesType && (!query || searchable.includes(query));
+    });
+
+    grid.replaceChildren(...shown.map((product, index) => createProductCard(product, index, types)));
+    empty.hidden = shown.length > 0;
+
+    const count = $("collection-count");
+    if (count) count.textContent = String(products.length).padStart(2, "0");
+    const heroCount = $("project-count");
+    if (heroCount) heroCount.textContent = String(products.length).padStart(2, "0");
+
+    if (window.siteExperience?.observe) window.siteExperience.observe(grid);
+  }
+
+  async function init() {
+    try {
+      const responses = await Promise.all([
+        fetch("data/site.json", { cache: "no-cache" }),
+        fetch("data/products.json", { cache: "no-cache" })
+      ]);
+      if (!responses[0].ok || !responses[1].ok) throw new Error("Product catalogue request failed");
+      [site, data] = await Promise.all(responses.map((response) => response.json()));
+    } catch (error) {
+      console.error("Could not load product catalogue:", error);
+      grid.innerHTML = '<p class="catalogue-error">The catalogue could not load. Please refresh the page.</p>';
+      return;
+    }
+
+    document.title = (site.name || "The Fullstack Failures") + " — Independent Build Studio";
+    const footer = $("footer");
+    if (footer && site.footer) {
+      const footerCopy = footer.querySelector("#footer");
+      if (footerCopy) footerCopy.textContent = site.footer;
+    }
+
+    const products = Array.isArray(data.products) ? data.products : [];
+    const types = data.types || {};
+    const allTypes = [...new Set(products.map((product) => product.type || "other"))];
+
+    const createFilter = (key, label) => {
+      const button = document.createElement("button");
+      button.className = "chip";
+      button.type = "button";
+      button.role = "tab";
+      button.dataset.key = key;
+      button.textContent = label;
+      button.setAttribute("aria-selected", String(key === "all"));
+      button.addEventListener("click", () => {
+        activeType = key;
+        render();
+      });
+      chips.append(button);
+    };
+
+    createFilter("all", "All builds");
+    allTypes.forEach((key) => createFilter(key, (types[key] || {}).label || key));
+
+    searchInput.addEventListener("input", (event) => {
+      query = event.target.value.trim().toLowerCase();
+      render();
+    });
+
+    clearButton.addEventListener("click", () => {
+      query = "";
+      activeType = "all";
+      searchInput.value = "";
+      render();
+      searchInput.focus();
+    });
+
+    render();
+  }
+
+  const shareButton = $("share");
+  if (shareButton) {
+    shareButton.addEventListener("click", async () => {
+      const shareData = { title: document.title, url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(window.location.href);
+          toast("Link copied to clipboard");
+        } else {
+          toast("Copy the page URL to share.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") toast("Couldn't share this page. Copy its URL instead.");
+      }
+    });
+  }
+
+  init();
 })();
