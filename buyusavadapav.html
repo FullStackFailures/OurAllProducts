@@ -17,8 +17,10 @@
 <link rel="stylesheet" href="assets/vadapav.css">
 <link rel="stylesheet" href="assets/refinements.css">
 <link rel="stylesheet" href="assets/site-experience.css">
+<link rel="stylesheet" href="assets/vadapav-delight.css">
 </head>
 <body class="vadapav-page">
+<div class="vp-scroll-progress" aria-hidden="true"><span id="vp-scroll-progress-bar"></span></div>
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <header class="topbar">
   <a class="brand" href="index.html" aria-label="Fullstack Failures home">
@@ -34,14 +36,14 @@
 </header>
 
 <main class="vp-main">
-  <section class="vp-hero" data-reveal="up">
+  <section class="vp-hero vp-hero-delight" data-reveal="up">
     <div class="vp-hero-copy">
-      <div class="eyebrow"><span class="pulse"></span> SUPPORT INDEPENDENT BUILDERS</div>
+      <div class="eyebrow"><span class="pulse"></span> THE AFTER-HOURS SNACK FUND</div>
       <h1>Buy us a<br><span>vada pav.</span></h1>
-      <p>We turn small ideas into real apps, websites and tools. A little snack support helps us keep experimenting, improving and shipping the next build.</p>
+      <p>We make apps, websites and tools after hours. Your snack money helps cover the boring bits like hosting and domains, plus the occasional chai-fuelled debugging session.</p>
       <div class="vp-hero-actions">
         <a class="button button-primary" href="#pick-a-treat">Pick your treat <span aria-hidden="true">↓</span></a>
-        <span class="vp-side-note">One-time support. No subscription. Just snacks. 😋</span>
+        <span class="vp-side-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4"/></svg> One-time support. No subscription.</span>
       </div>
     </div>
     <aside class="vp-hero-aside" aria-label="Snack fund details" data-reveal="scale">
@@ -120,19 +122,22 @@
       </div>
 
       <div class="vp-treat-list">
-        <a class="vp-treat" data-preset="20" href="#" aria-label="Pay 20 rupees for one vada pav">
+        <a class="vp-treat" data-reveal="up" data-preset="20" href="#" aria-label="Pay 20 rupees for one vada pav">
           <span class="vp-treat-number" aria-hidden="true">01</span><span class="vp-treat-price">₹20</span>
-          <span class="vp-treat-copy"><strong>1 vada pav</strong><small>Emergency fuel. One founder stops looking at production logs for 4 minutes.</small></span>
+          <span class="vp-treat-art" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 21c1-8 7-13 15-13s14 5 15 13H5Z" fill="#f6c66e" stroke="#8c4a24" stroke-width="1.8"/><path d="M7 21c6-3 20-3 26 0l-2 6c-6 4-16 4-22 0l-2-6Z" fill="#d9792d" stroke="#8c4a24" stroke-width="1.5"/><path d="M10 23c4-2 6 1 10 0s6-2 10 0" fill="none" stroke="#3f884d" stroke-width="2" stroke-linecap="round"/><circle cx="13" cy="13" r="1" fill="#fff3cd"/><circle cx="20" cy="11" r="1" fill="#fff3cd"/><circle cx="27" cy="14" r="1" fill="#fff3cd"/></svg></span>
+          <span class="vp-treat-copy"><strong>1 vada pav</strong><small>One developer gets a snack break. The bug can wait five minutes.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="vp-treat" data-preset="40" href="#" aria-label="Pay 40 rupees for two vada pavs">
+        <a class="vp-treat" data-reveal="up" data-preset="40" href="#" aria-label="Pay 40 rupees for two vada pavs">
           <span class="vp-treat-number" aria-hidden="true">02</span><span class="vp-treat-price">₹40</span>
-          <span class="vp-treat-copy"><strong>2 vada pavs</strong><small>Both founders survive the sprint. The bugs remain unconvinced.</small></span>
+          <span class="vp-treat-art vp-treat-art-double" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M3 22c1-7 6-11 13-11s12 4 13 11H3Z" fill="#f6c66e" stroke="#8c4a24" stroke-width="1.6"/><path d="M4 22c5-3 17-3 24 0l-2 6c-5 4-16 4-20 0l-2-6Z" fill="#d9792d" stroke="#8c4a24" stroke-width="1.5"/><path d="M15 17c1-7 6-11 13-11s10 4 11 11H15Z" fill="#ffd27e" stroke="#8c4a24" stroke-width="1.6"/><path d="M16 17c5-3 16-3 22 0l-2 6c-5 4-13 4-18 0l-2-6Z" fill="#df8734" stroke="#8c4a24" stroke-width="1.5"/><path d="M7 24c4-1 7 1 10 0m4-7c4-1 6 1 9 0" fill="none" stroke="#3f884d" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="vp-treat-copy"><strong>2 vada pavs</strong><small>Both founders get fed. The backlog stays hungry.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="vp-treat" data-preset="60" href="#" aria-label="Pay 60 rupees for two vada pavs and two chai">
+        <a class="vp-treat" data-reveal="up" data-preset="60" href="#" aria-label="Pay 60 rupees for two vada pavs and two chai">
           <span class="vp-treat-number" aria-hidden="true">03</span><span class="vp-treat-price">₹60</span>
-          <span class="vp-treat-copy"><strong>2 vada pavs + 2 chai</strong><small>Premium deployment fuel. May your builds pass on the first try.</small></span>
+          <span class="vp-treat-art vp-treat-art-combo" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M2 22c1-6 5-10 11-10s10 4 11 10H2Z" fill="#f6c66e" stroke="#8c4a24" stroke-width="1.4"/><path d="M3 22c4-2 12-2 20 0l-2 6c-4 3-12 3-16 0l-2-6Z" fill="#d9792d" stroke="#8c4a24" stroke-width="1.3"/><path d="M25 15h12l-2 16c-.4 3-7.6 3-8 0l-2-16Z" fill="#fff0d4" stroke="#9b7551" stroke-width="1.4"/><path d="M26 17h10l-1.5 11c-2 1.5-5 1.5-7 0L26 17Z" fill="#9c542c"/><path d="M37 18h1c3 0 3 7-1 7" fill="none" stroke="#9b7551" stroke-width="2.2"/><path d="M29 13c-3-3 3-4 0-7" fill="none" stroke="#fff0d4" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <span class="vp-treat-copy"><strong>2 vada pavs + 2 chai</strong><small>The full debugging break. Chai is part of the deal in spirit.</small></span>
           <span class="vp-pay-label">Pay <span aria-hidden="true">↗</span></span>
         </a>
       </div>
@@ -151,22 +156,29 @@
       <p class="vp-payment-hint"><strong>Before you pay:</strong> Your UPI app will show the recipient and amount. Verify the payee is The Fullstack Failures before confirming.</p>
     </section>
 
-    <aside class="vp-qr-panel" aria-label="Scan to pay with UPI">
+    <aside class="vp-qr-panel" aria-label="Scan to pay with UPI" data-reveal="scale">
       <div class="vp-qr-card">
-        <span class="eyebrow">DESKTOP? SCAN THIS.</span>
-        <h2>Scan to pay<span>.</span></h2>
-        <p>Open any UPI app on your phone and scan this code. Choose the amount in your app.</p>
+        <div class="vp-qr-print-head">
+          <span class="vp-qr-kicker">THE BOMBAY SNACK FUND</span>
+          <span class="vp-qr-seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 6.1L20 6l-2.1 5.8L24 14l-6.1 2.2L20 22l-5.8-2.1L12 26l-2.2-6.1L4 22l2.1-5.8L0 14l6.1-2.2L4 6l5.8 2.1L12 2Z" transform="translate(0 -2) scale(1 .95)"/></svg> UPI READY</span>
+        </div>
+        <div class="vp-qr-title-wrap">
+          <h2>Scan for <span>snacks.</span></h2>
+          <p>Point any UPI app at the code. Pick the amount in your app.</p>
+        </div>
         <div class="vp-qr-wrap">
+          <span class="vp-qr-edge-label vp-qr-edge-left" aria-hidden="true">VADA PAV · CHAI</span>
           <div id="vp-qr" class="vp-qr" role="img" aria-label="UPI payment QR code"></div>
+          <span class="vp-qr-edge-label vp-qr-edge-right" aria-hidden="true">SCAN · PAY · REPEAT</span>
           <p id="vp-qr-fallback" class="vp-qr-fallback" role="status" aria-live="polite" hidden>QR is temporarily unavailable. Copy the UPI ID instead.</p>
         </div>
         <div class="vp-qr-footer">
           <span>SCAN WITH ANY UPI APP</span>
-          <span class="vp-qr-check">✓</span>
+          <span class="vp-qr-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
         </div>
+        <p class="vp-qr-caption">Your next snack break starts with one scan.</p>
+        <p class="vp-qr-security">UPI · ONE-TIME SUPPORT · NO ACCOUNT NEEDED</p>
       </div>
-      <p class="vp-qr-caption">One scan. One snack. A tiny boost to our build pipeline. 🤝</p>
-      <p class="vp-qr-security">UPI payment · One-time contribution · No account needed</p>
     </aside>
   </section>
 
@@ -175,9 +187,9 @@
       <span class="eyebrow">NO MAGIC. JUST PRACTICAL STUFF.</span>
       <h2>Where your support goes<span>.</span></h2>
       <div class="vp-use-list">
-        <div class="vp-use-item"><span class="vp-use-icon">⌘</span><div><strong>Hosting & domains</strong><small>Keeping the projects online and reachable.</small></div></div>
-        <div class="vp-use-item"><span class="vp-use-icon">⚙</span><div><strong>Tools & experiments</strong><small>Trying ideas, shipping features and breaking things responsibly.</small></div></div>
-        <div class="vp-use-item"><span class="vp-use-icon">☕</span><div><strong>Debugging fuel</strong><small>Chai, vada pav and fewer “why is this failing?” moments.</small></div></div>
+        <div class="vp-use-item" data-reveal="up"><span class="vp-use-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></span><div><strong>Hosting & domains</strong><small>Keeping the projects online and reachable.</small></div></div>
+        <div class="vp-use-item" data-reveal="up"><span class="vp-use-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><div><strong>Tools & experiments</strong><small>Trying ideas, shipping features and breaking things responsibly.</small></div></div>
+        <div class="vp-use-item" data-reveal="up"><span class="vp-use-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2M7 4c-1 1 1 1 0 3m5-3c-1 1 1 1 0 3"/></svg></span><div><strong>Debugging fuel</strong><small>Chai, vada pav and fewer “why is this failing?” moments.</small></div></div>
       </div>
       <p class="vp-disclaimer">We don't publish a fixed percentage split. Support is used where it helps keep the projects moving.</p>
     </section>
@@ -196,10 +208,12 @@
   <a href="index.html#products">Products</a>
   <a href="https://github.com/FullStackFailures" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
 </footer>
+<a class="vp-mobile-cta" id="vp-mobile-cta" href="#pick-a-treat" aria-label="Jump to the snack menu"><span class="vp-mobile-cta-price">₹20+</span><span>Pick a treat</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
 <div id="vp-toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="assets/vadapav.js" defer></script>
 <script src="assets/site-experience.js" defer></script>
+<script src="assets/vadapav-delight.js" defer></script>
 </body>
 </html>
