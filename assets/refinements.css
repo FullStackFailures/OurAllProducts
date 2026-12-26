@@ -473,3 +473,35 @@ body:not(.vadapav-page) .mobile-vadapav-cta:focus-visible {
   outline: 3px solid #ffaaaa;
   outline-offset: 3px;
 }
+
+
+/* Match the original homepage brand typography at every mobile width. */
+@media (max-width: 420px) {
+  body:not(.vadapav-page) .topbar .brand img {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 12px;
+    letter-spacing: .07em;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    display: block;
+    font-size: 7px;
+    letter-spacing: .12em;
+  }
+}
+
+@media (max-width: 360px) {
+  body:not(.vadapav-page) .topbar .brand b {
+    font-size: 11px;
+  }
+
+  body:not(.vadapav-page) .topbar .brand small {
+    font-size: 6.5px;
+    letter-spacing: .12em;
+  }
+}
