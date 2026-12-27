@@ -7,19 +7,6 @@ const slugify=value=>(value||"product").toLowerCase().trim().replace(/[^a-z0-9]+
 const iconArrow='<span aria-hidden="true">↗</span>';
 
 let site,data;
-const loading=$("product-loading");
-function fail(network){
-  loading.hidden=true;
-  const box=$("product-error");
-  box.hidden=false;
-  if(!network)return;
-  box.querySelector(".eyebrow").textContent="COULDN'T LOAD";
-  box.querySelector("h1").textContent="This product didn't load.";
-  box.querySelector("p").textContent="Check your connection and try again.";
-  const retry=box.querySelector("a");
-  retry.textContent="Try again";
-  retry.href=location.href;
-}
 try{
   [site,data]=await Promise.all(["data/site.json","data/products.json"].map(url=>
     fetch(url).then(response=>{
@@ -29,7 +16,7 @@ try{
   ));
 }catch(error){
   console.error(error);
-  fail(true);
+  $("product-error").hidden=false;
   return;
 }
 
@@ -39,13 +26,11 @@ const types=data.types||{};
 const product=products.find(item=>(item.id||slugify(item.title))===requestedId);
 
 if(!product){
-  fail(false);
+  $("product-error").hidden=false;
   return;
 }
 
-loading.hidden=true;
 $("product-page").hidden=false;
-if (window.siteExperience?.observe) window.siteExperience.observe($("product-page"));
 document.title=(product.title||"Product")+" — "+(site.name||"The Fullstack Failures");
 const description=product.description||"A project by The Fullstack Failures.";
 const metaDescription=document.querySelector('meta[name="description"]');
@@ -203,18 +188,19 @@ infoRows.forEach(([label,value])=>{
   information.append(row);
 });
 
-// gallery: fits | start | middle | end
-const prev=$("gallery-prev"),next=$("gallery-next");
-function syncGallery(){
-  const max=gallery.scrollWidth-gallery.clientWidth;
-  prev.parentElement.hidden=max<=2;
-  prev.disabled=gallery.scrollLeft<=2;
-  next.disabled=gallery.scrollLeft>=max-2;
-}
-const step=dir=>gallery.scrollBy({left:dir*gallery.clientWidth*.85,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-prev.addEventListener("click",()=>step(-1));
-next.addEventListener("click",()=>step(1));
-gallery.addEventListener("scroll",syncGallery,{passive:true});
-gallery.addEventListener("load",syncGallery,true);
-new ResizeObserver(syncGallery).observe(gallery);
+$("share").addEventListener("click",async()=>{
+  try{
+    if(navigator.share){
+      await navigator.share({title:document.title,url:window.location.href});
+    }else{
+      await navigator.clipboard.writeText(window.location.href);
+      const toast=$("toast");
+      toast.textContent="Product link copied";
+      toast.classList.add("on");
+      window.setTimeout(()=>toast.classList.remove("on"),2300);
+    }
+  }catch(error){
+    if(error.name!=="AbortError")console.warn("Could not share product page",error);
+  }
+});
 })();
