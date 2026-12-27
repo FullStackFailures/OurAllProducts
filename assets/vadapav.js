@@ -25,7 +25,7 @@
       tn: note || BASE_NOTE
     });
     if (Number.isFinite(amount) && amount > 0) params.set("am", String(amount));
-    return "upi://pay?" + params.toString();
+    return "upi://pay?" + params.toString().replace(/\+/g, "%20");
   }
 
   function isMobilePaymentDevice() {
