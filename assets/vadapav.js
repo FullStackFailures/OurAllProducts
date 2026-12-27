@@ -4,14 +4,14 @@
   // This uses the same UPI destination shown on the ProblemsHub support page.
   // Payment remains external to this static website; no transaction data is collected.
   const UPI_ID = "patel2007.10@okicici";
-  const PAYEE_NAME = "The Fullstack Failures";
+  const PAYEE_NAME = "Ashok Patel - The Fullstack Failures";
   const CURRENCY = "INR";
   const BASE_NOTE = "Thanks for keeping The Fullstack Failures alive. Our bugs appreciate the snack support.";
 
   const notes = {
-    20: "Emergency vada pav fund. The bugs are multiplying faster than our snacks.",
-    40: "Two founders. Two vada pavs. Zero guarantee of bug-free code.",
-    60: "Chai-powered deployment. May your builds pass on the first try.",
+    20: "Thanks for the vada pav treat!",
+    40: "Thanks for treating both founders!",
+    60: "Vada pav, chai, and support. Thank you!",
     custom: "Premium vada pav sponsorship. Please accept this chutney-powered thank you."
   };
 
